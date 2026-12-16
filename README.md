@@ -54,14 +54,7 @@ Each avatar is defined declaratively by an open `rig.json` manifest and a direct
 Open `dist/pink_demon_rig_preview.html` directly in any WebGL2-capable browser. This 11.2 MB self-contained bundle embeds all four rigged avatars and base64 assets. The sibling files (`silver_crown_rig_preview.html`, `blue_rose_rig_preview.html`, `cyber_diva_rig_preview.html`) are ~300-byte entry shims that route to the main bundle via `?char=...` query parameters.
 
 ### 2. Local HTTP Server
-```bash
-# Windows one-click launcher
-start_web.bat
-
-# macOS / Linux one-click launcher
-./start_web.sh
-```
-Or serve the repository root manually:
+Serve the repository root manually:
 ```bash
 python -m http.server 8765
 # Open http://127.0.0.1:8765/index.html
@@ -244,7 +237,7 @@ python scripts/export_psd.py
 ## 快速启动
 
 1. **零依赖离线打开**：直接用支持 WebGL2 的现代浏览器打开 `dist/pink_demon_rig_preview.html`（11.2 MB 单文件全量包，含全部四位角色）；其余三个 `*_rig_preview.html` 为约 300 字节的跳转入口（通过 `?char=...` 参数定位角色）。
-2. **本地 HTTP 服务**：Windows 运行 `start_web.bat`，macOS/Linux 运行 `./start_web.sh`，或执行 `python -m http.server 8765` 后访问 `http://127.0.0.1:8765/index.html`。
+2. **本地 HTTP 服务**：在仓库根目录执行 `python -m http.server 8765` 后访问 `http://127.0.0.1:8765/index.html`。
 
 ## 技术架构与构建管线
 
