@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jiu Live2D Studio — 2.5D 角色绑定与物理工作台</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 42% 35%, #261c2a 0%, #100e15 75%);
+    color: #f4eef1; font-family: Inter, "PingFang SC", "Microsoft YaHei", sans-serif;
+    padding: 24px;
+  }
+  .wrap { max-width: 720px; width: 100%; }
+  h1 { font-size: 22px; color: #f5b8c4; margin-bottom: 6px; }
+  p { font-size: 13px; color: #a698a2; margin-bottom: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  a.card {
+    display: block; text-decoration: none; color: inherit;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(224,144,158,0.28);
+    border-radius: 14px; padding: 18px; transition: all 0.18s;
+  }
+  a.card:hover { border-color: #e0909e; background: rgba(224,144,158,0.12); transform: translateY(-2px); }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px; background: rgba(212,61,89,0.28); color: #ffd0df; margin-bottom: 10px; }
+  .name { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+  .desc { font-size: 12px; color: #b7aab4; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Jiu Live2D Studio · 2.5D 实时绑定工作台</h1>
+  <p>WebGL2 双三次贝塞尔曲面变形 · 硬件 Stencil 模板裁剪 · 耦合阻尼摆锤动力学</p>
+  <div class="grid">
+    <a class="card" href="./dist/silver_crown_rig_preview.html">
+      <div class="tag">45 基础图层 · 非对称饰件</div>
+      <div class="name">Silver Crown — 暗夜皇室</div>
+      <div class="desc">银白波浪长发、单侧皇冠与白玫瑰丝带（禁镜像 † 约束）、红宝石吊坠，搭载完整 Stencil 遮罩与多级摆锤物理链。</div>
+    </a>
+    <a class="card" href="./dist/pink_demon_rig_preview.html">
+      <div class="tag">46 基础图层 · 全量单文件包</div>
+      <div class="name">Pink Demon — 暗夜女仆</div>
+      <div class="desc">全对称双角与呆毛拓扑结构、银铃颈饰及独立挥手/欢呼骨骼姿态，支持 4×4 FFD 形变与动态刘海投影。</div>
+    </a>
+    <a class="card" href="./dist/blue_rose_rig_preview.html">
+      <div class="tag">46 基础图层 · 动物耳尾动力学</div>
+      <div class="name">Blue Rose Cafe — 蓝玫瑰猫耳女仆</div>
+      <div class="desc">冰蓝渐变长发、单侧毛绒猫尾（†）与高刚度猫耳摆锤链，配备双侧蝴蝶结与多层级裙摆布料物理。</div>
+    </a>
+    <a class="card" href="./dist/cyber_diva_rig_preview.html">
+      <div class="tag">44 基础图层 · 长双马尾耦合链</div>
+      <div class="name">Cyber Diva — 虚拟歌姬</div>
+      <div class="desc">青绿双马尾长发物理级联、赛博耳机组件与领带垂坠解算，支持语音驱动与多表情实时混合。</div>
+    </a>
+    <a class="card" href="./dist/neon_candy_rig_preview.html">
+      <div class="tag">45 基础图层 · 蓝粉双色发 &amp; 墨镜</div>
+      <div class="name">Neon Candy — 霓虹甜心</div>
+      <div class="desc">电光蓝与樱花粉双色高丸子头、金色边框墨镜（†）与毛领露肩夹克，搭载完整 Stencil 遮罩与实时物理动力学。</div>
+    </a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,1365 @@
+{
+  "name": "Blue Rose Cafe (Cat Girl Maid)",
+  "canvasWidth": 864,
+  "canvasHeight": 1152,
+  "partCount": 49,
+  "anchors": {
+    "bodyPivot": [
+      432,
+      448
+    ],
+    "neckPivot": [
+      432,
+      265
+    ],
+    "headPivot": [
+      432,
+      244
+    ]
+  },
+  "parts": [
+    {
+      "id": "back_hair",
+      "group": "hair",
+      "zIndex": 0,
+      "meshCols": 16,
+      "meshRows": 20,
+      "bounds": {
+        "x": 261,
+        "y": 60,
+        "w": 341,
+        "h": 399
+      },
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "src": "./model/parts/back_hair.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "strand",
+        "rootLock": 0.1
+      }
+    },
+    {
+      "id": "cat_tail",
+      "group": "accessory",
+      "zIndex": 1,
+      "meshCols": 8,
+      "meshRows": 12,
+      "bounds": {
+        "x": 262,
+        "y": 572,
+        "w": 191,
+        "h": 340
+      },
+      "pivot": [
+        0.85,
+        0.1
+      ],
+      "src": "./model/parts/cat_tail.png",
+      "bone": "torso",
+      "binding": {
+        "bone": "torso",
+        "deformer": "torso"
+      }
+    },
+    {
+      "id": "back_bow",
+      "group": "accessory",
+      "zIndex": 2,
+      "meshCols": 10,
+      "meshRows": 14,
+      "bounds": {
+        "x": 241,
+        "y": 426,
+        "w": 378,
+        "h": 486
+      },
+      "pivot": [
+        0.5,
+        0.18
+      ],
+      "src": "./model/parts/back_bow.png",
+      "bone": "torso",
+      "binding": {
+        "bone": "torso",
+        "deformer": "torso"
+      }
+    },
+    {
+      "id": "arm_R",
+      "group": "body",
+      "zIndex": 3,
+      "meshCols": 12,
+      "meshRows": 18,
+      "bounds": {
+        "x": 173,
+        "y": 269,
+        "w": 229,
+        "h": 347
+      },
+      "pivot": [
+        0.760917,
+        0.08
+      ],
+      "src": "./model/parts/arm_R.png",
+      "bone": "arm_R_upper",
+      "binding": {
+        "bone": "arm_R_upper",
+        "deformer": "two-bone-arm",
+        "elbow": [
+          0.4,
+          0.49
+        ],
+        "wrist": [
+          0.25,
+          0.91
+        ],
+        "blendSpan": 0.12
+      }
+    },
+    {
+      "id": "arm_L",
+      "group": "body",
+      "zIndex": 4,
+      "meshCols": 12,
+      "meshRows": 18,
+      "bounds": {
+        "x": 462,
+        "y": 269,
+        "w": 229,
+        "h": 347
+      },
+      "pivot": [
+        0.239083,
+        0.08
+      ],
+      "src": "./model/parts/arm_L.png",
+      "bone": "arm_L_upper",
+      "binding": {
+        "bone": "arm_L_upper",
+        "deformer": "two-bone-arm",
+        "elbow": [
+          0.6,
+          0.49
+        ],
+        "wrist": [
+          0.75,
+          0.91
+        ],
+        "blendSpan": 0.12
+      }
+    },
+    {
+      "id": "skirt_back",
+      "group": "body",
+      "zIndex": 5,
+      "meshCols": 20,
+      "meshRows": 18,
+      "bounds": {
+        "x": 218,
+        "y": 394,
+        "w": 427,
+        "h": 331
+      },
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "src": "./model/parts/skirt_back.png",
+      "bone": "torso",
+      "binding": {
+        "bone": "torso",
+        "deformer": "waist-locked-cloth"
+      }
+    },
+    {
+      "id": "body_inner",
+      "group": "body",
+      "zIndex": 6,
+      "meshCols": 16,
+      "meshRows": 36,
+      "bounds": {
+        "x": 320,
+        "y": 214,
+        "w": 224,
+        "h": 912
+      },
+      "pivot": [
+        0.5,
+        0.28
+      ],
+      "src": "./model/parts/body_inner.png",
+      "bone": "neck",
+      "binding": {
+        "bone": "neck",
+        "deformer": "cervical"
+      }
+    },
+    {
+      "id": "neck_shadow",
+      "group": "body",
+      "zIndex": 7,
+      "meshCols": 6,
+      "meshRows": 4,
+      "bounds": {
+        "x": 392,
+        "y": 222,
+        "w": 81,
+        "h": 59
+      },
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "src": "./model/parts/neck_shadow.png",
+      "bone": "neck",
+      "binding": {
+        "bone": "neck",
+        "deformer": "cervical"
+      }
+    },
+    {
+      "id": "skirt_front",
+      "group": "body",
+      "zIndex": 8,
+      "meshCols": 20,
+      "meshRows": 18,
+      "bounds": {
+        "x": 218,
+        "y": 377,
+        "w": 427,
+        "h": 348
+      },
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "src": "./model/parts/skirt_front.png",
+      "bone": "torso",
+      "binding": {
+        "bone": "torso",
+        "deformer": "waist-locked-cloth"
+      }
+    },
+    {
+      "id": "skirt_press_fx",
+      "bounds": {
+        "x": 218,
+        "y": 377,
+        "w": 427,
+        "h": 348
+      },
+      "meshCols": 20,
+      "meshRows": 18,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "bone": "torso",
+      "opacity": 1.0,
+      "binding": {
+        "bone": "torso",
+        "deformer": "waist-locked-cloth"
+      }
+    },
+    {
+      "id": "bodice",
+      "group": "body",
+      "zIndex": 9,
+      "meshCols": 14,
+      "meshRows": 12,
+      "bounds": {
+        "x": 338,
+        "y": 250,
+        "w": 189,
+        "h": 206
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/bodice.png",
+      "bone": "torso",
+      "binding": {
+        "bone": "torso",
+        "deformer": "torso"
+      }
+    },
+    {
+      "id": "neck_choker",
+      "group": "accessory",
+      "zIndex": 10,
+      "meshCols": 6,
+      "meshRows": 4,
+      "bounds": {
+        "x": 402,
+        "y": 244,
+        "w": 60,
+        "h": 32
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/neck_choker.png",
+      "bone": "neck",
+      "binding": {
+        "bone": "neck",
+        "deformer": "cervical"
+      }
+    },
+    {
+      "id": "face_base",
+      "group": "head",
+      "zIndex": 11,
+      "meshCols": 14,
+      "meshRows": 14,
+      "bounds": {
+        "x": 371,
+        "y": 101,
+        "w": 123,
+        "h": 155
+      },
+      "pivot": [
+        0.5,
+        0.88
+      ],
+      "src": "./model/parts/face_base.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "shy_blush",
+      "file": "parts/shy_blush.png",
+      "zIndex": 12,
+      "bounds": {
+        "x": 370,
+        "y": 183,
+        "w": 125,
+        "h": 45
+      },
+      "meshCols": 14,
+      "meshRows": 8,
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "nose",
+      "group": "face",
+      "zIndex": 13,
+      "meshCols": 2,
+      "meshRows": 2,
+      "bounds": {
+        "x": 423,
+        "y": 195,
+        "w": 19,
+        "h": 21
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/nose.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_sclera",
+      "group": "face",
+      "zIndex": 14,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 375,
+        "y": 162,
+        "w": 45,
+        "h": 37
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_sclera.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_sclera",
+      "group": "face",
+      "zIndex": 15,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 445,
+        "y": 162,
+        "w": 45,
+        "h": 37
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_sclera.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_iris",
+      "group": "face",
+      "zIndex": 16,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 368,
+        "y": 150,
+        "w": 60,
+        "h": 60
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_iris.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_iris",
+      "group": "face",
+      "zIndex": 17,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 438,
+        "y": 150,
+        "w": 58,
+        "h": 60
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_iris.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_highlight_sub",
+      "group": "face",
+      "zIndex": 18,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 391,
+        "y": 175,
+        "w": 21,
+        "h": 21
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_highlight_sub.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_highlight_main",
+      "group": "face",
+      "zIndex": 19,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 383,
+        "y": 164,
+        "w": 22,
+        "h": 22
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_highlight_main.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_highlight_sub",
+      "group": "face",
+      "zIndex": 20,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 461,
+        "y": 175,
+        "w": 21,
+        "h": 21
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_highlight_sub.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_highlight_main",
+      "group": "face",
+      "zIndex": 21,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 453,
+        "y": 164,
+        "w": 22,
+        "h": 22
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_highlight_main.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_starry",
+      "group": "face",
+      "zIndex": 22,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 383,
+        "y": 166,
+        "w": 29,
+        "h": 29
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_starry.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_starry",
+      "group": "face",
+      "zIndex": 23,
+      "meshCols": 4,
+      "meshRows": 4,
+      "bounds": {
+        "x": 453,
+        "y": 166,
+        "w": 29,
+        "h": 29
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_starry.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_lashes_lower",
+      "group": "face",
+      "zIndex": 24,
+      "meshCols": 6,
+      "meshRows": 2,
+      "bounds": {
+        "x": 379,
+        "y": 182,
+        "w": 37,
+        "h": 20
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_lashes_lower.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_lashes_lower",
+      "group": "face",
+      "zIndex": 25,
+      "meshCols": 6,
+      "meshRows": 2,
+      "bounds": {
+        "x": 449,
+        "y": 182,
+        "w": 37,
+        "h": 20
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_lashes_lower.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_lashes_upper",
+      "group": "face",
+      "zIndex": 26,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 377,
+        "y": 165,
+        "w": 44,
+        "h": 23
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_lashes_upper.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_lashes_upper",
+      "group": "face",
+      "zIndex": 27,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 444,
+        "y": 165,
+        "w": 43,
+        "h": 23
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_lashes_upper.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_crease",
+      "group": "face",
+      "zIndex": 28,
+      "meshCols": 6,
+      "meshRows": 2,
+      "bounds": {
+        "x": 378,
+        "y": 155,
+        "w": 39,
+        "h": 19
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_crease.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_crease",
+      "group": "face",
+      "zIndex": 29,
+      "meshCols": 6,
+      "meshRows": 2,
+      "bounds": {
+        "x": 448,
+        "y": 155,
+        "w": 39,
+        "h": 19
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_crease.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_R_closed",
+      "group": "face",
+      "zIndex": 30,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 370,
+        "y": 164,
+        "w": 53,
+        "h": 33
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_R_closed.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "eye_L_closed",
+      "group": "face",
+      "zIndex": 31,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 440,
+        "y": 164,
+        "w": 53,
+        "h": 33
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/eye_L_closed.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_cavity",
+      "group": "face",
+      "zIndex": 32,
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 410,
+        "y": 207,
+        "w": 43,
+        "h": 36
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_cavity.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_tongue",
+      "group": "face",
+      "zIndex": 33,
+      "meshCols": 6,
+      "meshRows": 4,
+      "bounds": {
+        "x": 413,
+        "y": 215,
+        "w": 37,
+        "h": 28
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_tongue.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_teeth",
+      "group": "face",
+      "zIndex": 34,
+      "meshCols": 6,
+      "meshRows": 2,
+      "bounds": {
+        "x": 416,
+        "y": 207,
+        "w": 31,
+        "h": 19
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_teeth.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_lip_open",
+      "group": "face",
+      "zIndex": 35,
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 410,
+        "y": 207,
+        "w": 43,
+        "h": 36
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_lip_open.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_pout",
+      "group": "face",
+      "zIndex": 36,
+      "meshCols": 8,
+      "meshRows": 6,
+      "bounds": {
+        "x": 419,
+        "y": 213,
+        "w": 27,
+        "h": 26
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_pout.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "mouth_closed",
+      "group": "face",
+      "zIndex": 37,
+      "meshCols": 8,
+      "meshRows": 4,
+      "bounds": {
+        "x": 414,
+        "y": 215,
+        "w": 36,
+        "h": 18
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/mouth_closed.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "brow_R",
+      "group": "face",
+      "zIndex": 38,
+      "meshCols": 8,
+      "meshRows": 2,
+      "bounds": {
+        "x": 370,
+        "y": 144,
+        "w": 53,
+        "h": 28
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/brow_R.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "brow_L",
+      "group": "face",
+      "zIndex": 39,
+      "meshCols": 8,
+      "meshRows": 2,
+      "bounds": {
+        "x": 440,
+        "y": 144,
+        "w": 53,
+        "h": 28
+      },
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "src": "./model/parts/brow_L.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "hair_side_R",
+      "group": "hair",
+      "zIndex": 40,
+      "meshCols": 10,
+      "meshRows": 20,
+      "bounds": {
+        "x": 261,
+        "y": 71,
+        "w": 160,
+        "h": 361
+      },
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "src": "./model/parts/hair_side_R.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "strand",
+        "rootLock": 0.08
+      }
+    },
+    {
+      "id": "hair_side_L",
+      "group": "hair",
+      "zIndex": 41,
+      "meshCols": 10,
+      "meshRows": 20,
+      "bounds": {
+        "x": 444,
+        "y": 71,
+        "w": 157,
+        "h": 361
+      },
+      "pivot": [
+        0.5,
+        0.08
+      ],
+      "src": "./model/parts/hair_side_L.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "strand",
+        "rootLock": 0.08
+      }
+    },
+    {
+      "id": "hair_bangs",
+      "group": "hair",
+      "zIndex": 42,
+      "meshCols": 14,
+      "meshRows": 20,
+      "bounds": {
+        "x": 345,
+        "y": 67,
+        "w": 173,
+        "h": 158
+      },
+      "pivot": [
+        0.5,
+        0.15
+      ],
+      "src": "./model/parts/hair_bangs.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "strand",
+        "rootLock": 0.14
+      }
+    },
+    {
+      "id": "cat_ear_R",
+      "group": "accessory",
+      "zIndex": 43,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 328,
+        "y": 45,
+        "w": 83,
+        "h": 103
+      },
+      "pivot": [
+        0.7,
+        0.85
+      ],
+      "src": "./model/parts/cat_ear_R.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "cat_ear_L",
+      "group": "accessory",
+      "zIndex": 44,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 452,
+        "y": 45,
+        "w": 84,
+        "h": 103
+      },
+      "pivot": [
+        0.3,
+        0.85
+      ],
+      "src": "./model/parts/cat_ear_L.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "hair_bow_R",
+      "group": "accessory",
+      "zIndex": 45,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 323,
+        "y": 117,
+        "w": 59,
+        "h": 88
+      },
+      "pivot": [
+        0.7,
+        0.3
+      ],
+      "src": "./model/parts/hair_bow_R.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "hair_bow_L",
+      "group": "accessory",
+      "zIndex": 46,
+      "meshCols": 6,
+      "meshRows": 6,
+      "bounds": {
+        "x": 478,
+        "y": 117,
+        "w": 63,
+        "h": 87
+      },
+      "pivot": [
+        0.3,
+        0.3
+      ],
+      "src": "./model/parts/hair_bow_L.png",
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    },
+    {
+      "id": "sleep_zzz",
+      "file": "parts/sleep_zzz.png",
+      "zIndex": 47,
+      "bounds": {
+        "x": 474,
+        "y": 81,
+        "w": 77,
+        "h": 77
+      },
+      "meshCols": 8,
+      "meshRows": 8,
+      "bone": "head",
+      "binding": {
+        "bone": "head",
+        "deformer": "cranial"
+      }
+    }
+  ],
+  "waveArms": {
+    "arm_R_wave": {
+      "bounds": {
+        "x": 185,
+        "y": 239,
+        "w": 196,
+        "h": 230
+      }
+    },
+    "arm_L_wave": {
+      "bounds": {
+        "x": 483,
+        "y": 239,
+        "w": 196,
+        "h": 230
+      }
+    }
+  },
+  "skirtBones": {
+    "waistPivot": [
+      432,
+      435
+    ],
+    "hemLen": 290,
+    "pullAmplitude": 1.2,
+    "elasticity": 1.26,
+    "waistLockV": 0.3,
+    "waistExtended": 54
+  },
+  "armBones": {
+    "pressInwardDeg": 8.0,
+    "pressBendDeg": 11.5,
+    "pressInwardX": 13.0,
+    "pressDownY": 12.0
+  },
+  "autoRig": {
+    "version": "2.0",
+    "coordinateSystem": "canvas-pixels-y-down",
+    "parameterRanges": {
+      "AngleX": [
+        -20,
+        20
+      ],
+      "AngleY": [
+        -15,
+        15
+      ],
+      "AngleZ": [
+        -12,
+        12
+      ],
+      "EyeOpen": [
+        0,
+        1
+      ],
+      "MouthOpen": [
+        0,
+        1
+      ]
+    },
+    "physicsMultipliers": {
+      "hair": 1.05,
+      "skirt": 1.08,
+      "ribbon": 1.08,
+      "ear": 1.35,
+      "bounce": 1.06,
+      "eyeJelly": 1.0
+    },
+    "bindings": {
+      "head": [
+        "back_hair",
+        "face_base",
+        "shy_blush",
+        "nose",
+        "eye_R_sclera",
+        "eye_L_sclera",
+        "eye_R_iris",
+        "eye_L_iris",
+        "eye_R_highlight_sub",
+        "eye_R_highlight_main",
+        "eye_L_highlight_sub",
+        "eye_L_highlight_main",
+        "eye_R_starry",
+        "eye_L_starry",
+        "eye_R_lashes_lower",
+        "eye_L_lashes_lower",
+        "eye_R_lashes_upper",
+        "eye_L_lashes_upper",
+        "eye_R_crease",
+        "eye_L_crease",
+        "eye_R_closed",
+        "eye_L_closed",
+        "mouth_cavity",
+        "mouth_tongue",
+        "mouth_teeth",
+        "mouth_lip_open",
+        "mouth_pout",
+        "mouth_closed",
+        "brow_R",
+        "brow_L",
+        "hair_side_R",
+        "hair_side_L",
+        "hair_bangs",
+        "cat_ear_R",
+        "cat_ear_L",
+        "hair_bow_R",
+        "hair_bow_L",
+        "sleep_zzz"
+      ],
+      "torso": [
+        "cat_tail",
+        "back_bow",
+        "skirt_back",
+        "skirt_front",
+        "skirt_press_fx",
+        "bodice"
+      ],
+      "arm_R_upper": [
+        "arm_R"
+      ],
+      "arm_L_upper": [
+        "arm_L"
+      ],
+      "neck": [
+        "body_inner",
+        "neck_shadow",
+        "neck_choker"
+      ]
+    },
+    "bones": [
+      {
+        "id": "torso",
+        "parent": null,
+        "pivot": [
+          432,
+          448
+        ]
+      },
+      {
+        "id": "neck",
+        "parent": "torso",
+        "pivot": [
+          432,
+          265
+        ]
+      },
+      {
+        "id": "head",
+        "parent": "neck",
+        "pivot": [
+          432,
+          244
+        ]
+      },
+      {
+        "id": "arm_R_upper",
+        "parent": "torso",
+        "pivot": [
+          347.25,
+          296.76
+        ]
+      },
+      {
+        "id": "arm_R_fore",
+        "parent": "arm_R_upper",
+        "pivot": [
+          264.6,
+          439.03
+        ],
+        "tip": [
+          230.25,
+          584.77
+        ]
+      },
+      {
+        "id": "arm_L_upper",
+        "parent": "torso",
+        "pivot": [
+          516.75,
+          296.76
+        ]
+      },
+      {
+        "id": "arm_L_fore",
+        "parent": "arm_L_upper",
+        "pivot": [
+          599.4,
+          439.03
+        ],
+        "tip": [
+          633.75,
+          584.77
+        ]
+      }
+    ],
+    "motionProfile": {
+      "tempo": 1.1,
+      "sway": 1.04
+    },
+    "dynamics": {
+      "solver": "fixed-step-damped-chain",
+      "stepHz": 240,
+      "rootLocked": true,
+      "sampling": "smoothstep"
+    }
+  }
+}

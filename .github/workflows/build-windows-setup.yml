@@ -1,0 +1,22 @@
+name: Build Windows Setup
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-setup:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Inno Setup
+        run: choco install innosetup -y
+      - name: Compile setup.exe
+        run: |
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" setup.iss
+      - name: Upload setup.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Live2D-Studio-Windows-Setup
+          path: dist/setup.exe
