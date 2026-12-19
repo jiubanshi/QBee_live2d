@@ -966,6 +966,134 @@ for char_key in targets:
   }}
   #laserScoreBadge.active {{ display: inline-flex; align-items: center; gap: 6px; }}
 
+    
+      /* === Mobile Responsive Adaptation (<= 820px) === */
+      .show-menu-fab {{
+        position: absolute;
+        top: max(12px, env(safe-area-inset-top));
+        right: max(14px, env(safe-area-inset-right));
+        display: none;
+        align-items: center;
+        gap: 6px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--pink-bright);
+        padding: 7px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 600;
+        z-index: 45;
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.42), 0 0 12px rgba(224,144,158,0.18);
+        transition: opacity 0.18s ease, transform 0.18s ease, background 0.15s ease;
+        user-select: none;
+      }}
+      .show-menu-fab:active {{ transform: scale(0.95); }}
+      .workspace.menu-hidden .show-menu-fab {{ display: inline-flex; }}
+
+      @media (max-width: 820px) {{
+        html, body, .shell {{
+          height: 100dvh;
+          min-height: 100vh;
+          overflow: hidden;
+        }}
+        #edgePetOverlay,
+        #edgeDecorLayer,
+        #chibiDock,
+        #btnChibiStudio {{
+          display: none !important;
+        }}
+        .stage-wrap {{
+          background: radial-gradient(circle at 50% 42%, rgba(224,144,158,0.16) 0%, transparent 62%), var(--stage-bg);
+        }}
+        .stage-spotlight {{
+          opacity: 1 !important;
+        }}
+        body.mobile-menus-hidden .topbar {{
+          height: 0 !important;
+          min-height: 0 !important;
+          padding: 0 !important;
+          margin: 0 !important;
+          border: none !important;
+          overflow: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+          box-shadow: none !important;
+        }}
+        body.mobile-menus-hidden .stage-hud {{
+          opacity: 0 !important;
+          pointer-events: none !important;
+          transform: translateY(-8px);
+        }}
+        body.mobile-menus-hidden .workspace {{
+          grid-template-columns: 1fr !important;
+          grid-template-rows: 1fr 0px !important;
+        }}
+        body.mobile-menus-hidden .panel {{
+          padding: 0 !important;
+          border: none !important;
+          overflow: hidden !important;
+          opacity: 0 !important;
+          pointer-events: none !important;
+        }}
+        .topbar {{
+          padding: 8px 10px;
+          gap: 8px;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          transition: opacity 0.2s ease, height 0.2s ease;
+        }}
+        .topbar::-webkit-scrollbar {{ display: none; }}
+        .brand {{ flex-shrink: 0; }}
+        .brand-title {{ font-size: 13px; white-space: nowrap; }}
+        .brand-sub {{ display: none; }}
+        .top-actions {{ flex-wrap: nowrap; gap: 4px; flex-shrink: 0; }}
+        .top-btn.icon-btn {{ padding: 6px 8px; font-size: 14px; }}
+        .stage-hud {{
+          top: max(10px, env(safe-area-inset-top));
+          left: max(10px, env(safe-area-inset-left));
+          max-width: calc(100vw - 110px);
+          overflow-x: auto;
+          flex-wrap: nowrap;
+          transition: opacity 0.18s ease, transform 0.18s ease;
+        }}
+        .stage-hud::-webkit-scrollbar {{ display: none; }}
+        .pill {{ padding: 4px 7px; font-size: 11px; white-space: nowrap; }}
+        .workspace {{
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr minmax(210px, 44dvh);
+          transition: grid-template-rows 0.22s ease;
+        }}
+        .workspace.menu-hidden {{ grid-template-rows: 1fr 0px; }}
+        .panel {{
+          border-left: none;
+          border-top: 1px solid var(--border);
+          border-radius: 16px 16px 0 0;
+          padding: 12px;
+          box-shadow: 0 -8px 28px rgba(0,0,0,0.48);
+          transition: opacity 0.2s ease;
+        }}
+        .show-menu-fab {{
+          border-radius: 999px !important;
+          clip-path: none !important;
+        }}
+        .prompt-dropdown {{
+          position: fixed;
+          top: calc(max(8px, env(safe-area-inset-top)) + 44px);
+          right: max(10px, env(safe-area-inset-right));
+          max-width: calc(100vw - 20px);
+          z-index: 80;
+        }}
+        .prompt-hover-tip {{ display: none !important; }}
+        .char-speech-bubble {{
+          max-width: 82vw;
+          font-size: 12.5px;
+        }}
+      }}
+
     </style>
     </head>
     <body>
@@ -1026,6 +1154,7 @@ for char_key in targets:
           <canvas id="glCanvas"></canvas>
           <canvas id="fxCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:12;"></canvas>
           <div class="char-speech-bubble" id="charSpeechBubble"></div>
+          <button type="button" class="show-menu-fab" id="btnShowMenuFab" aria-label="显示菜单">☰ 菜单</button>
           <div class="stage-hud">
             <div class="mode-pills">
               <button class="pill active" id="modeTrack" data-i18n="modeTrack">鼠标追踪</button>
@@ -1429,7 +1558,7 @@ for char_key in targets:
         secVoice: '语音功能', uploadVoice: '上传语音模型 / 音频 (.wav/.mp3/.onnx)', micSync: '麦克风口型', voiceDemo: '语音演示',
         voiceHint: '等待上传语音模型或开启麦克风',
         charSelectTitle: '角色选择', mainCharLabel: '当前主角色', duoPartnerLabel: '双人模式搭档选择', toggleDuoNow: '开启 / 关闭双人同台',
-        stageModalTitle: '角色舞台背景', stDefault: '暗夜默认', stBedroom: '粉色卧室', stWilderness: '旷野', stCity: '城市', stUnderwater: '海底世界', stWasteland: '末日废土', stChroma: '绿幕抠像 (#00B140)', uploadBg: '上传自定义背景图 (.png/.jpg/.webp)', ttsSpeak: '朗读',
+        stageModalTitle: '角色舞台背景', stDefault: '暗夜默认', stBedroom: '粉色卧室', stWilderness: '旷野', stCity: '城市', stUnderwater: '海底世界', stWasteland: '末日废土', stScifiOtaku: '科幻御宅室', stChroma: '绿幕抠像 (#00B140)', uploadBg: '上传自定义背景图 (.png/.jpg/.webp)', ttsSpeak: '朗读',
       }},
       en: {{
         secMotion: 'Motion & Physics', motionAmount: 'Sway amount', naturalBlink: 'Natural blinking',
@@ -1443,7 +1572,7 @@ for char_key in targets:
         secVoice: 'Voice & Lip-Sync', uploadVoice: 'Upload Voice Model / Audio (.wav/.mp3/.onnx)', micSync: 'Mic Lip-Sync', voiceDemo: 'Voice Demo',
         voiceHint: 'Upload a voice model or enable mic',
         charSelectTitle: 'Character & Duo Partner', mainCharLabel: 'Primary Character', duoPartnerLabel: 'Duo Mode Partner', toggleDuoNow: 'Toggle Duo Mode',
-        stageModalTitle: 'Stage Background', stDefault: 'Night Default', stBedroom: 'Pink Bedroom', stWilderness: 'Wilderness', stCity: 'City', stUnderwater: 'Underwater', stWasteland: 'Wasteland', stChroma: 'Chroma Green', uploadBg: 'Upload Custom Background (.png/.jpg)', ttsSpeak: 'Speak',
+        stageModalTitle: 'Stage Background', stDefault: 'Night Default', stBedroom: 'Pink Bedroom', stWilderness: 'Wilderness', stCity: 'City', stUnderwater: 'Underwater', stWasteland: 'Wasteland', stScifiOtaku: 'Sci-Fi Otaku Room', stChroma: 'Chroma Green', uploadBg: 'Upload Custom Background (.png/.jpg)', ttsSpeak: 'Speak',
       }}
     }};
 
@@ -3100,15 +3229,49 @@ for char_key in targets:
 
     document.getElementById('btnLang').addEventListener('click', () => {{
       applyLang(state.lang === 'zh' ? 'en' : 'zh');
+      const fabLang = document.getElementById('btnShowMenuFab');
+      if (fabLang) {{
+        fabLang.textContent = (state.lang === 'en') ? '☰ Menu' : '☰ 菜单';
+        fabLang.setAttribute('aria-label', (state.lang === 'en') ? 'Show Menu' : '显示菜单');
+      }}
     }});
 
+    const isMobileViewport = () => window.matchMedia('(max-width: 820px)').matches;
+    function setMenusHidden(hidden) {{
+      const ws = document.getElementById('workspace');
+      const eyeOpen = document.getElementById('iconEyeOpen');
+      const eyeClosed = document.getElementById('iconEyeClosed');
+      const btnMenu = document.getElementById('btnToggleMenu');
+      const fab = document.getElementById('btnShowMenuFab');
+      const isHidden = !!hidden;
+      ws.classList.toggle('menu-hidden', isHidden);
+      document.body.classList.toggle('mobile-menus-hidden', isHidden && isMobileViewport());
+      if (eyeOpen) eyeOpen.style.display = isHidden ? 'none' : 'block';
+      if (eyeClosed) eyeClosed.style.display = isHidden ? 'block' : 'none';
+      if (btnMenu) btnMenu.title = isHidden ? '显示菜单' : '隐藏菜单';
+      if (fab) {{
+        fab.textContent = (state.lang === 'en') ? '☰ Menu' : '☰ 菜单';
+        fab.setAttribute('aria-label', (state.lang === 'en') ? 'Show Menu' : '显示菜单');
+      }}
+    }}
     document.getElementById('btnToggleMenu').addEventListener('click', () => {{
       const ws = document.getElementById('workspace');
-      const hidden = ws.classList.toggle('menu-hidden');
-      document.getElementById('iconEyeOpen').style.display = hidden ? 'none' : 'block';
-      document.getElementById('iconEyeClosed').style.display = hidden ? 'block' : 'none';
-      document.getElementById('btnToggleMenu').title = hidden ? '显示菜单' : '隐藏菜单';
+      setMenusHidden(!ws.classList.contains('menu-hidden'));
     }});
+    const btnShowMenuFab = document.getElementById('btnShowMenuFab');
+    if (btnShowMenuFab) {{
+      btnShowMenuFab.addEventListener('click', () => setMenusHidden(false));
+    }}
+    window.addEventListener('resize', () => {{
+      const ws = document.getElementById('workspace');
+      if (ws) {{
+        document.body.classList.toggle('mobile-menus-hidden', ws.classList.contains('menu-hidden') && isMobileViewport());
+      }}
+    }});
+    if (isMobileViewport()) {{
+      setMenusHidden(true);
+      state.zoom = Math.max(state.zoom || 1, 1.18);
+    }}
 
     const THEMES = ['', 'theme-sakura', 'theme-midnight'];
     document.getElementById('btnTheme').addEventListener('click', () => {{
@@ -4340,8 +4503,8 @@ for char_key in targets:
           setOpen(false);
         }}
 
-        btnClone.addEventListener('click', () => copyText(PROMPT_CLONE, 'GitHub 克隆新建角色提示词'));
-        btnZip.addEventListener('click', () => copyText(PROMPT_ZIP, '压缩文件夹添加新角色提示词'));
+        btnClone.addEventListener('click', () => {{ copyText(PROMPT_CLONE, 'GitHub 克隆新建角色提示词'); setOpen(false); }});
+        btnZip.addEventListener('click', () => {{ copyText(PROMPT_ZIP, '压缩文件夹添加新角色提示词'); setOpen(false); }});
       }})();
 
 
@@ -4797,7 +4960,7 @@ for char_key in targets:
       const chk = document.getElementById('chkEdgePet');
       if (chk) chk.addEventListener('change', () => setEnabled(chk.checked));
       syncDecor();
-      setEnabled(true);
+      setEnabled(!window.matchMedia('(max-width: 820px)').matches);
       if (new URLSearchParams(window.location.search).get('petOnly') === '1') {{
         document.documentElement.classList.add('pet-only-mode');
         document.body.classList.add('pet-only-mode');
