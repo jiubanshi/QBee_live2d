@@ -1,0 +1,12 @@
+{
+  "name": "qbee-desktop-pet",
+  "version": "1.0.0",
+  "description": "QBee 后台小人真实桌面边缘透明悬浮启动器 (Electron)",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

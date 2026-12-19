@@ -124,6 +124,10 @@ for char_key in targets:
         stage_bgs_str = bf.read()
     with open("assets/chibi_sprites.json") as cf:
         chibi_sprites_str = cf.read()
+    kb_path = Path("assets/daily_dialogue_kb.json")
+    daily_dialogue_kb_str = kb_path.read_text(encoding="utf-8") if kb_path.exists() else "[]"
+    rig_path = Path("assets/pink_chibi_rig.json")
+    pink_chibi_rig_str = rig_path.read_text(encoding="utf-8") if rig_path.exists() else "{}"
 
     html = f"""<!DOCTYPE html>
     <html lang="zh-CN">
@@ -812,6 +816,156 @@ for char_key in targets:
         opacity: 0.045;
         background: repeating-linear-gradient(0deg, rgba(160,240,255,0.6) 0px, rgba(160,240,255,0.6) 1px, transparent 1px, transparent 4px);
       }}
+    /* EDGE_PET_FULL */
+      html.pet-only-mode, body.pet-only-mode {{ background: transparent !important; background-image: none !important; overflow: hidden !important; }}
+      body.pet-only-mode .shell, body.pet-only-mode #ambientGlow, body.pet-only-mode .modal-backdrop {{ display: none !important; }}
+      #edgePetOverlay {{ position: fixed; inset: 0; pointer-events: none; z-index: 9980; display: none; }}
+      #edgePetOverlay.active {{ display: block; }}
+      #edgePetWrap {{ position: fixed; width: 152px; height: 160px; pointer-events: none; user-select: none; touch-action: none; will-change: transform; }}
+      #edgePetCanvas {{ width: 152px; height: 160px; display: block; pointer-events: auto; cursor: grab; }}
+      #edgePetCanvas:active {{ cursor: grabbing; }}
+      #edgePetBubble {{
+        position: absolute; left: 50%; bottom: 148px; transform: translateX(-50%);
+        min-width: 110px; max-width: 210px; padding: 6px 10px; font-size: 11.5px; line-height: 1.38;
+        color: #fff; background: rgba(20, 16, 28, 0.92); border: 1px solid rgba(224,144,158,0.5);
+        border-radius: 10px; pointer-events: none; text-align: center; opacity: 0; transition: opacity 0.2s ease;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      }}
+      #edgePetBubble.show {{ opacity: 1; }}
+
+  #edgeDecorLayer {{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 110px;
+    pointer-events: none;
+    z-index: 9985;
+    display: none;
+    overflow: visible;
+  }}
+  #edgeDecorLayer.active {{ display: block; }}
+  .decor-item {{
+    position: absolute;
+    bottom: 2px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.42));
+  }}
+  .decor-cushion {{ left: 26px; width: 92px; }}
+  .decor-plant {{ left: 112px; width: 46px; transform-origin: bottom center; animation: decorSway 4.6s ease-in-out infinite; }}
+  .decor-cup {{ right: 34px; width: 58px; }}
+  .decor-lamp {{ right: 102px; width: 42px; transform-origin: bottom center; animation: lampGlow 3.2s ease-in-out infinite; }}
+  .decor-petal {{
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 70% 0 70% 0;
+    background: rgba(245, 184, 196, 0.72);
+    pointer-events: none;
+    z-index: 9984;
+    animation: petalFloat 9s linear infinite;
+  }}
+  @keyframes decorSway {{
+    0%, 100% {{ transform: rotate(-1.6deg); }}
+    50% {{ transform: rotate(1.8deg); }}
+  }}
+  @keyframes lampGlow {{
+    0%, 100% {{ filter: drop-shadow(0 0 8px rgba(245,184,196,0.45)); }}
+    50% {{ filter: drop-shadow(0 0 18px rgba(245,184,196,0.85)); }}
+  }}
+  @keyframes steamRise {{
+    0% {{ transform: translateY(0) scaleX(1); opacity: 0.0; }}
+    35% {{ opacity: 0.72; }}
+    100% {{ transform: translateY(-20px) scaleX(1.25); opacity: 0.0; }}
+  }}
+  @keyframes petalFloat {{
+    0% {{ transform: translate3d(0, -10px, 0) rotate(0deg); opacity: 0; }}
+    12% {{ opacity: 0.85; }}
+    88% {{ opacity: 0.75; }}
+    100% {{ transform: translate3d(68px, -135px, 0) rotate(210deg); opacity: 0; }}
+  }}
+  .decor-steam {{ animation: steamRise 2.8s ease-out infinite; transform-origin: center; }}
+  .decor-steam.s2 {{ animation-delay: 1.1s; }}
+
+  /* Interactive desktop props (only props catch clicks; background stays click-through) */
+  .decor-item.interactive {{ pointer-events: auto; cursor: pointer; transition: filter 0.25s ease, transform 0.25s ease; }}
+  .decor-item.interactive:hover {{ filter: drop-shadow(0 6px 14px rgba(245,166,190,0.48)) brightness(1.12); transform: translateY(-2px); }}
+  .decor-cushion.is-active {{ animation: decorCushionBounce 0.65s ease-in-out 2; transform-origin: bottom center; }}
+  .decor-plant.is-active {{ animation: decorPlantWave 0.42s ease-in-out 4; transform-origin: bottom center; }}
+  .decor-lamp.is-active {{ animation: decorLampTap 0.5s ease-out 1; transform-origin: bottom center; }}
+  .decor-lamp.lamp-off {{ filter: brightness(0.45) saturate(0.35) drop-shadow(0 2px 4px rgba(0,0,0,0.5)); animation: none; }}
+  .decor-lamp.lamp-off path[fill*="255,220,232"] {{ fill: rgba(110,104,132,0.55); }}
+  .decor-lamp.lamp-off circle[fill*="255,255,255"] {{ fill: rgba(165,160,185,0.42); }}
+  .decor-cup.is-active {{ animation: decorCupSip 0.55s ease-in-out 3; transform-origin: bottom center; }}
+  .decor-cup.is-active .decor-steam {{ animation-duration: 1.2s; opacity: 1; }}
+  @keyframes decorCushionBounce {{ 0%,100% {{ transform: scale(1,1); }} 40% {{ transform: scale(1.08,0.86); }} 75% {{ transform: scale(0.96,1.05); }} }}
+  @keyframes decorPlantWave {{ 0%,100% {{ transform: rotate(0deg); }} 25% {{ transform: rotate(-9deg); }} 75% {{ transform: rotate(9deg); }} }}
+  @keyframes decorLampTap {{ 0% {{ transform: scale(1); filter: brightness(1.0); }} 45% {{ transform: scale(1.08); filter: brightness(1.45) drop-shadow(0 0 18px rgba(255,220,180,0.9)); }} 100% {{ transform: scale(1); }} }}
+  @keyframes decorCupSip {{ 0%,100% {{ transform: rotate(0deg) translateY(0); }} 35% {{ transform: rotate(-8deg) translateY(-3px); }} 70% {{ transform: rotate(6deg) translateY(-1px); }} }}
+  .decor-fx {{
+    position: fixed;
+    pointer-events: none;
+    z-index: 9992;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    animation: decorFxRise 1.15s ease-out forwards;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+  }}
+  @keyframes decorFxRise {{
+    0% {{ opacity: 0; transform: translate(-50%, 0) scale(0.6); }}
+    20% {{ opacity: 1; transform: translate(-50%, -14px) scale(1.1); }}
+    100% {{ opacity: 0; transform: translate(-50%, -56px) scale(0.9); }}
+  }}
+
+
+  /* Laser Pointer Chase mini-game */
+  #laserDot {{
+    position: fixed;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9995;
+    display: none;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, #ffffff 0%, #ff7fa8 42%, rgba(255,95,155,0) 74%);
+    box-shadow: 0 0 12px 4px rgba(255,112,164,0.85), 0 0 26px 8px rgba(255,150,200,0.4);
+  }}
+  #laserDot.active {{ display: block; }}
+  .laser-trail {{
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9994;
+    transform: translate(-50%, -50%);
+    background: rgba(255,150,192,0.72);
+    animation: laserTrailFade 0.36s ease-out forwards;
+  }}
+  @keyframes laserTrailFade {{
+    0% {{ opacity: 0.85; transform: translate(-50%, -50%) scale(1); }}
+    100% {{ opacity: 0; transform: translate(-50%, -50%) scale(0.2); }}
+  }}
+  #laserScoreBadge {{
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    z-index: 9996;
+    display: none;
+    pointer-events: none;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(24, 18, 32, 0.82);
+    border: 1px solid rgba(255, 140, 185, 0.55);
+    color: #ffe6f0;
+    font-size: 12px;
+    font-weight: 600;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+  }}
+  #laserScoreBadge.active {{ display: inline-flex; align-items: center; gap: 6px; }}
+
     </style>
     </head>
     <body>
@@ -1099,6 +1253,19 @@ for char_key in targets:
                 <button class="btn" id="btnToggleChibiDock" data-i18n="dockChibi" style="border-color:var(--pink);">启用后台小人（施工中）</button>
                 <button class="btn" id="btnChibiBlink">眨眼</button>
               </div>
+              <label class="toggle-row" style="padding:5px 8px;margin-bottom:4px;border-radius:7px;background:rgba(224,144,158,0.12);border:1px solid rgba(224,144,158,0.34);">
+                <span>边缘自主漫游 (4骨骼绑定)</span>
+                <input type="checkbox" id="chkEdgePet" checked />
+              </label>
+              <label class="toggle-row" style="padding:4px 8px;margin-bottom:4px;border-radius:7px;background:rgba(185,205,255,0.08);border:1px solid rgba(185,205,255,0.24);">
+                <span>显示可交互桌面装饰</span>
+                <input type="checkbox" id="chkEdgeDecor" checked />
+              </label>
+              <label class="toggle-row" style="padding:4px 8px;margin-bottom:4px;border-radius:7px;background:rgba(255,120,168,0.12);border:1px solid rgba(255,120,168,0.38);">
+                <span>激光笔逗小人 (快捷键 L)</span>
+                <input type="checkbox" id="chkLaserChase" />
+              </label>
+              <div class="status-mini" id="edgePetStatus" style="margin-bottom:4px;">已启用 · 骨骼小人正在边缘漫游（可拖拽贴边/点击互动）</div>
 
             </div>
             <div class="card">
@@ -1127,10 +1294,18 @@ for char_key in targets:
                 </div>
               </div>
               <div id="localConfigBox" style="display:none;">
-                <label class="file-label" for="localModelFile" style="margin-bottom:5px;">上传本地模型文件 (.gguf / .onnx / .bin / .json)</label>
+                <label class="toggle-row" style="margin-bottom:4px;"><span>启用轻量语义检索 (推荐 · 离线毫秒响应)</span><input type="checkbox" id="chkSemanticEnabled" checked /></label>
+                <div style="display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted);margin-bottom:6px;">
+                  <span>命中阈值</span>
+                  <input type="range" id="slSemanticThresh" min="0.35" max="0.90" step="0.01" value="0.56" style="flex:1;" />
+                  <span id="lblSemanticThresh" style="min-width:30px;text-align:right;color:var(--pink-bright);">0.56</span>
+                </div>
+                <label class="file-label" for="localModelFile" style="margin-bottom:5px;">上传本地模型 / 自定义对话库 (.gguf / .onnx / .json)</label>
                 <input type="file" id="localModelFile" accept=".gguf,.onnx,.bin,.json,.safetensors" style="display:none;" />
-                <input type="text" id="localEndpoint" placeholder="本地推理地址 (如 Ollama / vLLM, 留空则使用内置角色对话)" style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:6px;padding:5px 7px;color:var(--text);font-size:11.5px;" />
-                <div class="status-mini" id="localModelStatus">未加载本地权重，支持随时上传</div>
+                <input type="text" id="localEndpoint" placeholder="兜底推理地址 (如 http://127.0.0.1:8787/api/chat 或 Ollama)" style="width:100%;margin-bottom:5px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:6px;padding:5px 7px;color:var(--text);font-size:11.5px;" />
+                <input type="text" id="localEmbedEndpoint" placeholder="可选: 外部 Embedding 接口 (/api/embeddings, 留空用内置向量)" style="width:100%;margin-bottom:4px;background:rgba(255,255,255,0.05);border:1px solid var(--border);border-radius:6px;padding:5px 7px;color:var(--text);font-size:11.5px;" />
+                <div class="status-mini" id="localModelStatus">内置轻量语义库已就绪（支持热更新 .json / 挂载本地权重）</div>
+                <div id="semanticCandidates" style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;"></div>
               </div>
             </div>
 
@@ -1172,13 +1347,73 @@ for char_key in targets:
 
     <div class="toast" id="toast"></div>
 
-    <script>
+    <div id="edgeDecorLayer" aria-hidden="true">
+  <!-- Soft floor runner glow -->
+  <div style="position:absolute;left:0;right:0;bottom:0;height:6px;background:linear-gradient(90deg,rgba(224,144,158,0.0),rgba(224,144,158,0.38),rgba(176,196,255,0.35),rgba(224,144,158,0.0));"></div>
+  <!-- Plush velvet cushion (left corner) -->
+  <svg class="decor-item interactive decor-cushion" data-decor="cushion" title="点击让小人去坐坐垫" viewBox="0 0 100 54" fill="none">
+    <ellipse cx="50" cy="48" rx="44" ry="5" fill="rgba(0,0,0,0.38)"/>
+    <path d="M12 28 C12 12, 88 12, 88 28 C91 40, 80 46, 50 46 C20 46, 9 40, 12 28 Z" fill="#6b3048" stroke="#f5b8c4" stroke-width="1.6"/>
+    <path d="M18 26 C26 19, 74 19, 82 26" stroke="rgba(255,220,232,0.55)" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="50" cy="31" r="4" fill="#f5b8c4"/>
+    <circle cx="15" cy="18" r="4.5" fill="#e0909e"/>
+    <circle cx="85" cy="18" r="4.5" fill="#e0909e"/>
+  </svg>
+  <!-- Potted rose plant (beside cushion) -->
+  <svg class="decor-item interactive decor-plant" data-decor="plant" title="点击让小人去闻花互动" viewBox="0 0 56 76" fill="none">
+    <ellipse cx="28" cy="72" rx="18" ry="3.5" fill="rgba(0,0,0,0.35)"/>
+    <path d="M14 48 L42 48 L38 71 L18 71 Z" fill="#46354f" stroke="#c8b0d8" stroke-width="1.3"/>
+    <rect x="11" y="43" width="34" height="7" rx="3" fill="#5e466b" stroke="#c8b0d8" stroke-width="1.2"/>
+    <path d="M28 43 Q24 28 16 20" stroke="#74b49b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M28 43 Q33 27 40 19" stroke="#74b49b" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M28 43 Q28 24 28 13" stroke="#74b49b" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="28" cy="13" r="7.5" fill="#f5a6be"/>
+    <circle cx="28" cy="13" r="3.6" fill="#ffdbe6"/>
+    <circle cx="15" cy="20" r="5.5" fill="#a8c4ff"/>
+    <circle cx="40" cy="19" r="5.5" fill="#f5b8c4"/>
+  </svg>
+  <!-- Mini night-bar glowing lantern (right corner) -->
+  <svg class="decor-item interactive decor-lamp" data-decor="lamp" title="点击让小人去开关夜灯" viewBox="0 0 50 76" fill="none">
+    <ellipse cx="25" cy="72" rx="15" ry="3.5" fill="rgba(0,0,0,0.35)"/>
+    <path d="M16 70 L34 70 L30 62 L20 62 Z" fill="#2c2436" stroke="#d8c0e8" stroke-width="1.2"/>
+    <rect x="23.5" y="38" width="3" height="25" fill="#d8c0e8"/>
+    <path d="M11 38 L39 38 L33 14 L17 14 Z" fill="rgba(255,220,232,0.88)" stroke="#e0909e" stroke-width="1.5"/>
+    <circle cx="25" cy="27" r="7" fill="rgba(255,255,255,0.92)"/>
+    <path d="M19 14 L31 14" stroke="#d8c0e8" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+  <!-- Steaming tea/coffee mug (bottom right) -->
+  <svg class="decor-item interactive decor-cup" data-decor="cup" title="点击让小人去喝热饮" viewBox="0 0 70 68" fill="none">
+    <ellipse cx="32" cy="64" rx="22" ry="3.5" fill="rgba(0,0,0,0.35)"/>
+    <path class="decor-steam" d="M24 23 Q20 14 25 8" stroke="rgba(255,240,245,0.8)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path class="decor-steam s2" d="M36 23 Q40 14 35 8" stroke="rgba(255,240,245,0.8)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M48 34 C58 34, 58 50, 48 50" stroke="#f5b8c4" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    <rect x="14" y="29" width="36" height="33" rx="8" fill="#2d2336" stroke="#f5b8c4" stroke-width="1.6"/>
+    <ellipse cx="32" cy="31" rx="16" ry="4" fill="#c98498"/>
+    <path d="M32 45 C29 41, 24 44, 32 50 C40 44, 35 41, 32 45 Z" fill="#f5b8c4"/>
+  </svg>
+  <!-- Ambient floating sakura petals / sparkles -->
+  <div class="decor-petal" style="left:16%;bottom:24px;animation-delay:0s;animation-duration:8.5s;"></div>
+  <div class="decor-petal" style="left:38%;bottom:18px;animation-delay:2.4s;animation-duration:10.2s;background:rgba(185,205,255,0.7);"></div>
+  <div class="decor-petal" style="left:62%;bottom:22px;animation-delay:4.2s;animation-duration:9.1s;"></div>
+  <div class="decor-petal" style="left:82%;bottom:20px;animation-delay:1.5s;animation-duration:11.0s;background:rgba(185,205,255,0.7);"></div>
+</div>
+    <div id="laserDot" aria-hidden="true"></div>
+    <div id="laserScoreBadge" aria-hidden="true">✦ 抓光点：<span id="laserScoreVal">0</span></div>
+    <div id="edgePetOverlay" aria-hidden="true">
+    <div id="edgePetWrap">
+      <div id="edgePetBubble"></div>
+      <canvas id="edgePetCanvas" width="152" height="160"></canvas>
+    </div>
+  </div>
+  <script>
     const CHAR_RIGS = {char_rigs_json_str};
     const _urlChar = new URLSearchParams(window.location.search).get('char');
     let currentCharId = (_urlChar && CHAR_RIGS[_urlChar]) ? _urlChar : '{default_char_key}';
     let RIG_DATA = CHAR_RIGS[currentCharId];
     const STAGE_BGS = {stage_bgs_str};
     const CHIBI_SPRITES = {chibi_sprites_str};
+    const DAILY_DIALOGUE_KB = {daily_dialogue_kb_str};
+    const PINK_CHIBI_RIG = {pink_chibi_rig_str};
 
     // --- i18n Dictionary ---
     const I18N = {{
@@ -2834,15 +3069,21 @@ for char_key in targets:
       if ('speechSynthesis' in window) {{
         try {{
           window.speechSynthesis.cancel();
-          const utt = new SpeechSynthesisUtterance(text);
+          const speakText = text.replace(/[♪♫★☆♡♥~～]+/g, ' ').replace(/[「」]/g, '').trim() || text;
+          const utt = new SpeechSynthesisUtterance(speakText);
           utt.lang = state.lang === 'zh' ? 'zh-CN' : 'en-US';
-          utt.pitch = 1.15;
+          utt.pitch = (typeof chibiState !== 'undefined' && chibiState.charId === 'silver') ? 1.06 : 1.15;
           utt.rate = 1.0;
+          const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+          if (state.lang === 'zh') {{
+            const zhVoice = voices.find(v => /zh-CN|cmn|Chinese|Ting|Xiaoxiao|Mei-Jia/i.test(`${{v.lang}} ${{v.name}}`));
+            if (zhVoice) utt.voice = zhVoice;
+          }}
           state.ttsActive = true;
           document.getElementById('voiceBadge').textContent = 'TTS';
-          document.getElementById('voiceStatus').textContent = 'Speaking: ' + text.slice(0, 18);
+          document.getElementById('voiceStatus').textContent = 'Speaking: ' + speakText.slice(0, 18);
           utt.onend = () => {{ state.ttsActive = false; clearTimeout(ttsTimeout); document.getElementById('voiceBadge').textContent = 'Ready'; }};
-          utt.onerror = () => {{ state.ttsActive = false; clearTimeout(ttsTimeout); }};
+          utt.onerror = () => {{ state.ttsActive = false; clearTimeout(ttsTimeout); document.getElementById('voiceBadge').textContent = 'Ready'; }};
           window.speechSynthesis.speak(utt);
           clearTimeout(ttsTimeout);
           ttsTimeout = setTimeout(() => {{ state.ttsActive = false; document.getElementById('voiceBadge').textContent = 'Ready'; }}, Math.max(1800, text.length * 240));
@@ -3114,16 +3355,324 @@ for char_key in targets:
       document.getElementById('localConfigBox').style.display = 'block';
       document.getElementById('apiConfigBox').style.display = 'none';
     }});
-    document.getElementById('localModelFile').addEventListener('change', e => {{
+    // --- 9.1 轻量级本地语义检索路由器 (Exact Fast-Path + Char N-gram TF-IDF Vector + Local LLM Fallback) ---
+    const SemanticRouter = (() => {{
+      const WEEKDAYS_ZH = ['日', '一', '二', '三', '四', '五', '六'];
+      const normalize = (s) => (s || '')
+        .toLowerCase()
+        .replace(/[\s\p{{P}}\p{{S}}]+/gu, '')
+        .trim();
+
+      const extractGrams = (text) => {{
+        const s = normalize(text);
+        const grams = new Map();
+        if (!s) return grams;
+        const add = (g, w) => grams.set(g, (grams.get(g) || 0) + w);
+        for (let i = 0; i < s.length; i++) {{
+          add(s[i], 0.8);
+          if (i + 1 < s.length) add(s.slice(i, i + 2), 1.4);
+          if (i + 2 < s.length) add(s.slice(i, i + 3), 1.8);
+        }}
+        return grams;
+      }};
+
+      let items = [];
+      let docs = [];
+      let exactMap = new Map();
+      let idfMap = new Map();
+      let externalVecs = null; // Optional precomputed embeddings loaded from JSON
+      let missStreak = 0;
+
+      function buildIndex(rawItems) {{
+        items = Array.isArray(rawItems) ? rawItems : [];
+        docs = [];
+        exactMap = new Map();
+        const df = new Map();
+
+        items.forEach((item, idx) => {{
+          const exacts = Array.isArray(item.exact_keywords) ? item.exact_keywords : [];
+          exacts.forEach(k => {{
+            const nk = normalize(k);
+            if (nk && !exactMap.has(nk)) exactMap.set(nk, idx);
+          }});
+          const pool = [item.standard_query || '', ...(item.utterances || [])]
+            .map(x => (x || '').trim())
+            .filter(Boolean);
+          pool.forEach(q => {{
+            const nq = normalize(q);
+            if (nq && nq.length <= 4 && !exactMap.has(nq)) exactMap.set(nq, idx);
+            const g = extractGrams(q);
+            if (g.size === 0) return;
+            docs.push({{ idx, text: q, rawGrams: g, vec: null }});
+            g.forEach((_, gram) => df.set(gram, (df.get(gram) || 0) + 1));
+          }});
+        }});
+
+        const N = Math.max(1, docs.length);
+        idfMap = new Map();
+        df.forEach((c, gram) => idfMap.set(gram, Math.log((N + 1) / (c + 1)) + 1));
+
+        docs.forEach(d => {{
+          const v = new Map();
+          let norm2 = 0;
+          d.rawGrams.forEach((tf, gram) => {{
+            const w = tf * (idfMap.get(gram) || 1);
+            v.set(gram, w);
+            norm2 += w * w;
+          }});
+          const inv = norm2 > 0 ? 1 / Math.sqrt(norm2) : 0;
+          v.forEach((val, key) => v.set(key, val * inv));
+          d.vec = v;
+        }});
+      }}
+
+      function fillSlots(text) {{
+        const now = new Date();
+        const tmr = new Date(now.getTime() + 86400000);
+        const pad = n => String(n).padStart(2, '0');
+        const wd = now.getDay();
+        const daysToSat = wd === 6 ? 0 : (wd === 0 ? 0 : 6 - wd);
+        const weekendHint = (wd === 0 || wd === 6) ? '今天就是周末啦，好好休息！' : `距离周末还有 ${{daysToSat}} 天`;
+        return (text || '')
+          .replaceAll('{{current_time}}', `${{pad(now.getHours())}}:${{pad(now.getMinutes())}}`)
+          .replaceAll('{{current_date}}', `${{now.getFullYear()}}年${{pad(now.getMonth() + 1)}}月${{pad(now.getDate())}}日`)
+          .replaceAll('{{weekday}}', WEEKDAYS_ZH[wd])
+          .replaceAll('{{tomorrow_date}}', `${{tmr.getFullYear()}}年${{pad(tmr.getMonth() + 1)}}月${{pad(tmr.getDate())}}日`)
+          .replaceAll('{{tomorrow_weekday}}', WEEKDAYS_ZH[tmr.getDay()])
+          .replaceAll('{{weekend_hint}}', weekendHint);
+      }}
+
+      function pickReply(item, charId) {{
+        const pPool = item?.persona_replies?.[charId];
+        const pool = (Array.isArray(pPool) && pPool.length > 0)
+          ? pPool
+          : [item.response_text || '', ...(item.variants || [])].filter(Boolean);
+        const chosen = pool[Math.floor(Math.random() * pool.length)] || '';
+        return fillSlots(chosen);
+      }}
+
+      function cosineSparse(qVec, dVec) {{
+        let dot = 0;
+        const small = qVec.size < dVec.size ? qVec : dVec;
+        const big = qVec.size < dVec.size ? dVec : qVec;
+        small.forEach((val, key) => {{
+          const bv = big.get(key);
+          if (bv !== undefined) dot += val * bv;
+        }});
+        return dot;
+      }}
+
+      function cosineDense(a, b) {{
+        if (!a || !b || a.length !== b.length) return 0;
+        let dot = 0, na = 0, nb = 0;
+        for (let i = 0; i < a.length; i++) {{
+          dot += a[i] * b[i];
+          na += a[i] * a[i];
+          nb += b[i] * b[i];
+        }}
+        return (na > 0 && nb > 0) ? dot / Math.sqrt(na * nb) : 0;
+      }}
+
+      function matchLocal(queryText, threshold = 0.56, charId = 'pink') {{
+        const t0 = performance.now();
+        const raw = (queryText || '').trim();
+        const nq = normalize(raw);
+        if (!nq) {{
+          const emptyItem = items.find(i => i.id === 'fb_empty');
+          return {{ hit: false, source: 'empty', score: 0, latencyMs: 0, item: emptyItem, text: emptyItem ? pickReply(emptyItem, charId) : '我没收到清晰的内容。', candidates: [] }};
+        }}
+
+        // Layer 1: Exact / short-word fast path
+        if (exactMap.has(nq)) {{
+          const item = items[exactMap.get(nq)];
+          missStreak = 0;
+          return {{
+            hit: true,
+            source: 'exact',
+            score: 1.0,
+            latencyMs: +(performance.now() - t0).toFixed(2),
+            item,
+            text: pickReply(item, charId),
+            candidates: [],
+          }};
+        }}
+
+        // Layer 2: Character N-gram TF-IDF vector cosine similarity
+        const qGrams = extractGrams(raw);
+        const qVec = new Map();
+        let qNorm2 = 0;
+        qGrams.forEach((tf, gram) => {{
+          const w = tf * (idfMap.get(gram) || 1);
+          qVec.set(gram, w);
+          qNorm2 += w * w;
+        }});
+        const qInv = qNorm2 > 0 ? 1 / Math.sqrt(qNorm2) : 0;
+        qVec.forEach((val, key) => qVec.set(key, val * qInv));
+
+        const bestByIdx = new Map();
+        docs.forEach(d => {{
+          const s = cosineSparse(qVec, d.vec);
+          const prev = bestByIdx.get(d.idx);
+          if (prev === undefined || s > prev) bestByIdx.set(d.idx, s);
+        }});
+
+        const ranked = Array.from(bestByIdx.entries())
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([idx, score]) => ({{ item: items[idx], score: +score.toFixed(4) }}));
+
+        const top = ranked[0];
+        const latencyMs = +(performance.now() - t0).toFixed(2);
+        if (top && top.score >= Math.min(threshold, top.item.threshold ?? threshold)) {{
+          missStreak = 0;
+          return {{
+            hit: true,
+            source: 'vector',
+            score: top.score,
+            latencyMs,
+            item: top.item,
+            text: pickReply(top.item, charId),
+            candidates: ranked,
+          }};
+        }}
+
+        missStreak += 1;
+        return {{
+          hit: false,
+          source: (top && top.score >= 0.36) ? 'medium' : 'miss',
+          score: top ? top.score : 0,
+          latencyMs,
+          item: top ? top.item : null,
+          text: '',
+          candidates: ranked.filter(c => c.score >= 0.25),
+          missStreak,
+        }};
+      }}
+
+      async function matchWithExternalEmbed(queryText, embedUrl, threshold, charId) {{
+        if (!embedUrl || !externalVecs || !Array.isArray(externalVecs.vectors)) return null;
+        const t0 = performance.now();
+        try {{
+          const res = await fetch(embedUrl, {{
+            method: 'POST',
+            headers: {{ 'Content-Type': 'application/json' }},
+            body: JSON.stringify({{ prompt: queryText, input: queryText, model: 'bge-small-zh-v1.5' }})
+          }});
+          const data = await res.json();
+          const qVec = data.embedding || data.data?.[0]?.embedding;
+          if (!Array.isArray(qVec)) return null;
+          let bestIdx = -1, bestScore = -1;
+          for (let i = 0; i < externalVecs.vectors.length; i++) {{
+            const s = cosineDense(qVec, externalVecs.vectors[i]);
+            if (s > bestScore) {{ bestScore = s; bestIdx = externalVecs.meta_index[i]; }}
+          }}
+          const item = items[bestIdx];
+          if (!item) return null;
+          const effTh = Math.max(threshold, 0.72);
+          return {{
+            hit: bestScore >= effTh,
+            source: 'ext_embed',
+            score: +bestScore.toFixed(4),
+            latencyMs: +(performance.now() - t0).toFixed(2),
+            item,
+            text: bestScore >= effTh ? pickReply(item, charId) : '',
+            candidates: [{{ item, score: +bestScore.toFixed(4) }}],
+          }};
+        }} catch (_) {{
+          return null;
+        }}
+      }}
+
+      function loadExternalJson(obj) {{
+        if (Array.isArray(obj)) {{
+          buildIndex(obj);
+          return `已热加载自定义对话库: ${{items.length}} 条意图 / ${{docs.length}} 条问法向量`;
+        }}
+        if (obj && Array.isArray(obj.items) && Array.isArray(obj.vectors) && Array.isArray(obj.meta_index)) {{
+          buildIndex(obj.items);
+          externalVecs = obj;
+          return `已挂载外部 Embedding 向量索引: ${{obj.items.length}} 条意图 / ${{obj.vectors.length}} 条向量`;
+        }}
+        if (obj && Array.isArray(obj.items)) {{
+          buildIndex(obj.items);
+          return `已热加载自定义对话库: ${{items.length}} 条意图 / ${{docs.length}} 条问法向量`;
+        }}
+        return null;
+      }}
+
+      buildIndex(DAILY_DIALOGUE_KB);
+      return {{
+        matchLocal,
+        matchWithExternalEmbed,
+        loadExternalJson,
+        pickReply,
+        getStats: () => ({{ intents: items.length, vectors: docs.length, hasExternalVecs: !!externalVecs }}),
+      }};
+    }})();
+
+    // Sync initial semantic status & threshold slider
+    (() => {{
+      const st = SemanticRouter.getStats();
+      const statusEl = document.getElementById('localModelStatus');
+      if (statusEl) statusEl.textContent = `内置轻量语义库就绪：${{st.intents}} 条意图 / ${{st.vectors}} 条问法向量`;
+      const sl = document.getElementById('slSemanticThresh');
+      const lb = document.getElementById('lblSemanticThresh');
+      if (sl && lb) sl.addEventListener('input', () => {{ lb.textContent = parseFloat(sl.value).toFixed(2); }});
+    }})();
+
+    document.getElementById('localModelFile').addEventListener('change', async e => {{
       const f = e.target.files?.[0];
       if (!f) return;
-      document.getElementById('localModelStatus').textContent = '已挂载本地模型: ' + f.name;
+      const statusEl = document.getElementById('localModelStatus');
+      if (f.name.toLowerCase().endsWith('.json')) {{
+        try {{
+          const obj = JSON.parse(await f.text());
+          const msg = SemanticRouter.loadExternalJson(obj);
+          if (msg) {{
+            statusEl.textContent = msg;
+            showToast(msg);
+            e.target.value = '';
+            return;
+          }}
+        }} catch (err) {{
+          statusEl.textContent = 'JSON 解析失败，请检查格式';
+          return;
+        }}
+      }}
+      statusEl.textContent = '已挂载本地模型: ' + f.name + '（浏览器端请搭配本地服务地址推理）';
       showToast('已挂载本地模型: ' + f.name);
+      e.target.value = '';
     }});
+
+    function renderSemanticCandidates(candidates, charId) {{
+      const host = document.getElementById('semanticCandidates');
+      if (!host) return;
+      host.innerHTML = '';
+      if (!candidates || !candidates.length) return;
+      candidates.slice(0, 2).forEach(c => {{
+        const btn = document.createElement('button');
+        btn.className = 'btn';
+        btn.style.cssText = 'font-size:10.5px;padding:3px 7px;';
+        btn.textContent = `${{c.item.standard_query}} (${{c.score.toFixed(2)}})`;
+        btn.addEventListener('click', () => {{
+          const text = SemanticRouter.pickReply(c.item, charId);
+          document.getElementById('chibiReplyBox').textContent = text;
+          document.getElementById('chibiDockBubble').textContent = text;
+          document.getElementById('localModelStatus').textContent = `手动点选: ${{c.item.id}} (${{c.score.toFixed(2)}})`;
+          document.getElementById('ttsInput').value = text;
+          document.getElementById('btnTtsSpeak').click();
+          host.innerHTML = '';
+        }});
+        host.appendChild(btn);
+      }});
+    }}
 
     async function chibiSpeakAndReply(userMsg) {{
       const box = document.getElementById('chibiReplyBox');
       const dockB = document.getElementById('chibiDockBubble');
+      const statusEl = document.getElementById('localModelStatus');
+      const candHost = document.getElementById('semanticCandidates');
+      if (candHost) candHost.innerHTML = '';
       box.textContent = '思考中...';
       let reply = '';
       const persona = chibiState.charId === 'pink' ? 'Pink Demon（调皮可爱的暗夜酒吧女仆）' : 'Silver Crown（优雅温柔的银冠少女）';
@@ -3150,24 +3699,64 @@ for char_key in targets:
           }} catch (err) {{}}
         }}
       }} else {{
+        const useSemantic = document.getElementById('chkSemanticEnabled')?.checked !== false;
+        const threshold = parseFloat(document.getElementById('slSemanticThresh')?.value || '0.56');
+        const embedUrl = (document.getElementById('localEmbedEndpoint')?.value || '').trim();
         const localUrl = (document.getElementById('localEndpoint').value || '').trim();
-        if (localUrl) {{
+        let semResult = null;
+
+        if (useSemantic) {{
+          if (embedUrl) {{
+            semResult = await SemanticRouter.matchWithExternalEmbed(userMsg, embedUrl, threshold, chibiState.charId);
+          }}
+          if (!semResult) {{
+            semResult = SemanticRouter.matchLocal(userMsg, threshold, chibiState.charId);
+          }}
+          if (semResult.hit && semResult.text) {{
+            reply = semResult.text;
+            if (statusEl) {{
+              statusEl.textContent = `命中: ${{semResult.item?.id || semResult.source}} · 相似度 ${{semResult.score.toFixed(2)}} · ${{semResult.latencyMs}}ms [${{semResult.source === 'exact' ? '精确直出' : (semResult.source === 'ext_embed' ? '外部向量' : '内置向量')}}]`;
+            }}
+          }} else if (semResult.candidates && semResult.candidates.length > 0 && !localUrl) {{
+            renderSemanticCandidates(semResult.candidates, chibiState.charId);
+            if (statusEl) {{
+              statusEl.textContent = `未达阈值 (${{semResult.score.toFixed(2)}} < ${{threshold.toFixed(2)}})，已给出候选意图`;
+            }}
+          }}
+        }}
+
+        // Fallback to local LLM endpoint (Qwen 2B / Ollama / vLLM / local_semantic_server.py)
+        if (!reply && localUrl) {{
           try {{
+            const ragHint = (semResult && semResult.item && semResult.score >= 0.36)
+              ? `\n[参考预设意图: ${{semResult.item.standard_query}} -> ${{semResult.item.response_text}}]`
+              : '';
             const res = await fetch(localUrl, {{
               method: 'POST',
               headers: {{ 'Content-Type': 'application/json' }},
-              body: JSON.stringify({{ model: 'local', prompt: userMsg, stream: false }})
+              body: JSON.stringify({{
+                model: 'local',
+                prompt: userMsg + ragHint,
+                charId: chibiState.charId,
+                stream: false,
+              }})
             }});
             const data = await res.json();
             reply = data.response || data.message?.content || '';
-          }} catch (err) {{}}
+            if (reply && statusEl) {{
+              const src = data.source || 'local_llm';
+              statusEl.textContent = `本地服务回复 [${{src}}]${{data.intent_id ? ' · ' + data.intent_id : ''}}`;
+            }}
+          }} catch (err) {{
+            if (statusEl) statusEl.textContent = '本地服务连接失败，已切换内置兜底';
+          }}
         }}
       }}
 
       if (!reply) {{
         reply = chibiState.charId === 'pink'
-          ? `哼哼~ 听到你说「${{userMsg}}」啦！今晚暗夜酒吧特调已经准备好咯♪`
-          : `收到你的消息「${{userMsg}}」~ 我会一直在舞台上陪着你的！`;
+          ? `哼哼~ 听到你说「${{userMsg}}」啦！这句话暂未命中语义库，接上本地 Qwen/Ollama 地址后我就能自由回答咯♪`
+          : `收到你的消息「${{userMsg}}」~ 暂未命中本地语义库，也可以试试点击下方候选意图或连接本地模型哦！`;
       }}
 
       box.textContent = reply;
@@ -3182,12 +3771,18 @@ for char_key in targets:
       document.getElementById('btnChibiBlink').classList.toggle('active', chibiState.blinkEnabled);
     }});
 
-
     document.getElementById('btnChibiSend').addEventListener('click', () => {{
       const inp = document.getElementById('chibiChatInput');
       const txt = (inp.value || '').trim() || '你好呀！';
       inp.value = '';
       chibiSpeakAndReply(txt);
+    }});
+
+    document.getElementById('chibiChatInput').addEventListener('keydown', e => {{
+      if (e.key === 'Enter' && !e.isComposing) {{
+        e.preventDefault();
+        document.getElementById('btnChibiSend').click();
+      }}
     }});
 
     requestAnimationFrame(tick);
@@ -3685,8 +4280,8 @@ for char_key in targets:
         const btnZip = document.getElementById('btnPromptZip');
         if (!wrap || !btn || !tip || !dropdown || !btnClone || !btnZip) return;
 
-        const PROMPT_CLONE = '克隆https://github.com/jiubanshi/jiu_live2dstudio项目。在这个项目基础上，帮我另外创建一个新角色。这是我的角色原图，角色设定图使用nano banana3按项目中character_project.jpeg的方式修改';
-        const PROMPT_ZIP = '按压缩包里的 README.md 添加这个新角色并重新打包';
+        const PROMPT_CLONE = '克隆https://github.com/jiubanshi/QBee_live2d项目，按项目里的 README.md 添加这个角色图的新角色并重新打包，然后按角色图调整角色。';
+        const PROMPT_ZIP = '按压缩包里的 README.md 添加这个角色图的新角色并重新打包，然后按角色图调整角色';
 
         let hoverTimer = null;
         btn.addEventListener('mouseenter', () => {{
@@ -3749,6 +4344,466 @@ for char_key in targets:
         btnZip.addEventListener('click', () => copyText(PROMPT_ZIP, '压缩文件夹添加新角色提示词'));
       }})();
 
+
+    // --- 10. 后台小人 4 骨骼边缘漫游引擎 (支持 Electron 透明桌面悬浮 ?petOnly=1) ---
+    const pinkRigImgs = {{}};
+    if (PINK_CHIBI_RIG && PINK_CHIBI_RIG.parts) {{
+      for (const [k, part] of Object.entries(PINK_CHIBI_RIG.parts)) {{
+        const im = new Image();
+        im.src = part.dataUri;
+        pinkRigImgs[k] = im;
+      }}
+    }}
+    const pinkWalkSideImgs = ((PINK_CHIBI_RIG && PINK_CHIBI_RIG.walkSideFrames) || []).map(src => {{
+      const im = new Image();
+      im.src = src;
+      return im;
+    }});
+    const pinkMotionImgs = {{}};
+    if (PINK_CHIBI_RIG && PINK_CHIBI_RIG.motionStates) {{
+      for (const [k, url] of Object.entries(PINK_CHIBI_RIG.motionStates)) {{
+        const im = new Image(); im.src = url; pinkMotionImgs[k] = im;
+      }}
+    }}
+    const silverWalkSideImgs = ((PINK_CHIBI_RIG && PINK_CHIBI_RIG.silverWalkSideFrames) || []).map(src => {{
+      const im = new Image();
+      im.src = src;
+      return im;
+    }});
+
+    function drawBoneRiggedChibi(ctx, cw, ch, pose) {{
+      ctx.clearRect(0, 0, cw, ch);
+      if (!pinkRigImgs.torso?.complete || !pinkRigImgs.head_A?.complete || !pinkRigImgs.leg_L?.complete || !pinkRigImgs.leg_R?.complete) return false;
+      const baseScale = Math.min((cw * 0.90) / PINK_CHIBI_RIG.canvasW, (ch * 0.92) / PINK_CHIBI_RIG.canvasH);
+      const footX = cw * 0.5, footY = ch * 0.93;
+      const p = PINK_CHIBI_RIG.parts;
+      if ((pose.shadowAlpha ?? 0.45) > 0.01) {{
+        ctx.save();
+        const liftFactor = Math.max(0.4, 1 - Math.max(0, -pose.bobY) / 48);
+        const rx = 32 * (cw / 152) * liftFactor, ry = 6.5 * (cw / 152) * liftFactor;
+        const grad = ctx.createRadialGradient(footX, footY, 2, footX, footY, rx);
+        grad.addColorStop(0, `rgba(0,0,0,${{(pose.shadowAlpha ?? 0.45) * liftFactor}})`);
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.ellipse(footX, footY, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      }}
+      const rad = d => (d || 0) * Math.PI / 180;
+      const toLocalX = fx => (fx - 180) * baseScale;
+      const toLocalY = fy => (fy - 350) * baseScale;
+      ctx.save();
+      ctx.translate(footX, footY + (pose.bobY || 0));
+      if (pose.edgeTilt) ctx.rotate(rad(pose.edgeTilt));
+      ctx.scale((pose.facing || 1) * (1 / Math.max(0.88, pose.squashY || 1)), pose.squashY || 1);
+      const drawPart = (img, meta, deg, extraY = 0) => {{
+        ctx.save();
+        ctx.translate(toLocalX(meta.px), toLocalY(meta.py) + extraY);
+        ctx.rotate(rad(deg));
+        ctx.drawImage(img, (meta.x - meta.px) * baseScale, (meta.y - meta.py) * baseScale, meta.w * baseScale, meta.h * baseScale);
+        ctx.restore();
+      }};
+      drawPart(pinkRigImgs.leg_L, p.leg_L, pose.legLDeg || 0, (pose.legLLift || 0) * baseScale);
+      drawPart(pinkRigImgs.leg_R, p.leg_R, pose.legRDeg || 0, (pose.legRLift || 0) * baseScale);
+      ctx.save();
+      ctx.translate(toLocalX(p.torso.px), toLocalY(p.torso.py));
+      ctx.rotate(rad(pose.torsoDeg || 0));
+      ctx.drawImage(pinkRigImgs.torso, (p.torso.x - p.torso.px) * baseScale, (p.torso.y - p.torso.py) * baseScale, p.torso.w * baseScale, p.torso.h * baseScale);
+      const headKey = 'head_' + (pose.expr || 'A');
+      const hMeta = p[headKey] || p.head_A, hImg = pinkRigImgs[headKey] || pinkRigImgs.head_A;
+      ctx.translate((hMeta.px - p.torso.px) * baseScale, (hMeta.py - p.torso.py) * baseScale);
+      ctx.rotate(rad(pose.headDeg || 0));
+      ctx.drawImage(hImg, (hMeta.x - hMeta.px) * baseScale, (hMeta.y - hMeta.py) * baseScale, hMeta.w * baseScale, hMeta.h * baseScale);
+      ctx.restore();
+      ctx.restore();
+      return true;
+    }}
+
+    const ChibiEdgePet = (() => {{
+      const overlay = document.getElementById('edgePetOverlay');
+      const wrap = document.getElementById('edgePetWrap');
+      const cvs = document.getElementById('edgePetCanvas');
+      const ctx = cvs.getContext('2d');
+      const bubble = document.getElementById('edgePetBubble');
+      const statusEl = document.getElementById('edgePetStatus');
+      const W = 152, H = 160;
+      const pet = {{
+        enabled: false, mode: 'walk', x: 180, y: 0, facing: 1, speed: 58, phase: 0,
+        modeTimer: 4.5, bubbleTimer: 0, blinkActive: false, blinkTimer: 2.2,
+        cursorX: 0, cursorY: 0, dragging: false, dragMoved: false, dragOffX: 0, dragOffY: 0, lastDragX: 0, dragTilt: 0,
+        targetDecor: null, interactDecor: null, decorCooldown: {{ cushion: 4, plant: 6, lamp: 8, cup: 10 }}, lampOn: true, laserOn: false, laserX: 280, laserScore: 0, laserCd: 0, laserTrailT: 0,
+      }};
+      const maxX = () => Math.max(0, window.innerWidth - W);
+      const groundY = () => Math.max(0, window.innerHeight - H - 2);
+      const showBubble = (txt, sec = 3.2) => {{
+        if (!pet.enabled || !txt) return;
+        bubble.textContent = txt; bubble.classList.add('show'); pet.bubbleTimer = sec;
+      }};
+      const decorLayer = document.getElementById('edgeDecorLayer');
+      const chkDecor = document.getElementById('chkEdgeDecor');
+      const syncDecor = () => {{
+        if (!decorLayer) return;
+        const show = pet.enabled && (!chkDecor || chkDecor.checked);
+        decorLayer.classList.toggle('active', show);
+      }};
+      if (chkDecor) chkDecor.addEventListener('change', syncDecor);
+      const laserDot = document.getElementById('laserDot');
+      const laserBadge = document.getElementById('laserScoreBadge');
+      const laserVal = document.getElementById('laserScoreVal');
+      const chkLaser = document.getElementById('chkLaserChase');
+      const LASER_LINES = ['抓到啦♪ 才不会被光点溜掉~', '哼哼，连击 +1！', '再晃快一点我也追得上！', '好耶！红点点是我的咯~'];
+      const setLaserMode = (on) => {{
+        pet.laserOn = !!on;
+        if (chkLaser) chkLaser.checked = pet.laserOn;
+        if (pet.laserOn && !pet.enabled) setEnabled(true);
+        if (laserDot) laserDot.classList.toggle('active', pet.laserOn);
+        if (laserBadge) laserBadge.classList.toggle('active', pet.laserOn);
+        if (pet.laserOn) {{
+          pet.targetDecor = null; pet.interactDecor = null;
+          pet.laserX = Math.max(20, Math.min(window.innerWidth - 20, pet.cursorX || window.innerWidth * 0.5));
+          pet.mode = 'walk'; pet.modeTimer = 9999;
+          showBubble('咦？那个亮亮的小红点是什么！我要抓到它♪', 2.8);
+          if (statusEl) statusEl.textContent = '激光笔模式 · 晃动鼠标逗小人追光点 (按 L 退出)';
+        }} else {{
+          pet.modeTimer = 3.5;
+          if (statusEl) statusEl.textContent = pet.enabled ? '已启用 · 骨骼小人正在边缘漫游（可拖拽贴边/点击互动）' : '关闭 · 开启后骨骼小人会在边缘自主走动/坐下/贴边';
+        }}
+      }};
+      if (chkLaser) chkLaser.addEventListener('change', () => setLaserMode(chkLaser.checked));
+      window.addEventListener('keydown', (e) => {{
+        if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+        if (e.key === 'l' || e.key === 'L') setLaserMode(!pet.laserOn);
+      }});
+      window.addEventListener('pointermove', (e) => {{
+        pet.laserX = e.clientX;
+        if (pet.laserOn && laserDot) {{
+          laserDot.style.left = e.clientX + 'px';
+          laserDot.style.top = e.clientY + 'px';
+          const now = performance.now();
+          if (now - pet.laserTrailT > 28) {{
+            pet.laserTrailT = now;
+            const tr = document.createElement('div');
+            tr.className = 'laser-trail';
+            tr.style.left = e.clientX + 'px'; tr.style.top = e.clientY + 'px';
+            document.body.appendChild(tr);
+            setTimeout(() => tr.remove(), 380);
+          }}
+        }}
+      }});
+      const spawnLaserCatch = (x, y) => {{
+        for (let i = 0; i < 5; i++) {{
+          const fx = document.createElement('div');
+          fx.className = 'decor-fx';
+          fx.textContent = i % 2 === 0 ? '✦' : '♥';
+          fx.style.color = i % 2 === 0 ? '#ff99bd' : '#d6e4ff';
+          fx.style.left = (x + (Math.random() - 0.5) * 44) + 'px';
+          fx.style.top = (y - 10) + 'px';
+          fx.style.animationDelay = (i * 0.06) + 's';
+          document.body.appendChild(fx);
+          setTimeout(() => fx.remove(), 1200);
+        }}
+      }};
+      const DECOR_LINES_EDGE = {{
+        cushion: ['坐垫软绵绵的，好想窝在这儿♪', '休息一会嘛，靠垫分你一半~'],
+        plant: ['哇，这朵小花好香呀♪', '叶子擦得亮亮的，今天也在好好开花呢！'],
+        lamp_on: ['把暖灯点亮啦，氛围刚好~', '开灯！晚上陪你也不怕黑咯♪'],
+        lamp_off: ['咔哒~ 关灯省点电，进入夜聊模式！', '调暗一点更有小酒吧的感觉呢~'],
+        cup: ['呼~ 热饮刚好入口，你也喝口水吧♪', '加了点甜甜的奶泡，超治愈~'],
+      }};
+      const DECOR_FX_MAP = {{ cushion: ['♥','✦','♪'], plant: ['✿','✦','❋'], lamp: ['✦','★','♪'], cup: ['♥','♨','✦'] }};
+      const getDecorCenterX = (name) => {{
+        const el = document.querySelector(`#edgeDecorLayer [data-decor="${{name}}"]`);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        return r.width > 0 ? (r.left + r.width / 2) : null;
+      }};
+      const spawnDecorFx = (name) => {{
+        const el = document.querySelector(`#edgeDecorLayer [data-decor="${{name}}"]`);
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const icons = DECOR_FX_MAP[name] || ['✦'];
+        for (let i = 0; i < 4; i++) {{
+          const fx = document.createElement('div');
+          fx.className = 'decor-fx';
+          fx.textContent = icons[i % icons.length];
+          fx.style.color = (i % 2 === 0) ? '#f5b8c4' : '#c8dcff';
+          fx.style.left = (r.left + r.width * (0.2 + Math.random() * 0.6)) + 'px';
+          fx.style.top = (r.top + 8) + 'px';
+          fx.style.animationDelay = (i * 0.14) + 's';
+          document.body.appendChild(fx);
+          setTimeout(() => fx.remove(), 1400);
+        }}
+      }};
+      const triggerDecorInteract = (name, byUser = false) => {{
+        const el = document.querySelector(`#edgeDecorLayer [data-decor="${{name}}"]`);
+        if (!el) return;
+        pet.mode = 'interact'; pet.interactDecor = name; pet.targetDecor = null;
+        pet.modeTimer = byUser ? 3.2 : 2.6;
+        pet.decorCooldown[name] = 16 + Math.random() * 8;
+        document.querySelectorAll('#edgeDecorLayer .decor-item.is-active').forEach(x => x.classList.remove('is-active'));
+        void el.offsetWidth; el.classList.add('is-active');
+        let lineKey = name;
+        if (name === 'lamp') {{
+          pet.lampOn = !pet.lampOn;
+          el.classList.toggle('lamp-off', !pet.lampOn);
+          lineKey = pet.lampOn ? 'lamp_on' : 'lamp_off';
+        }}
+        spawnDecorFx(name);
+        const pool = DECOR_LINES_EDGE[lineKey] || ['♪'];
+        showBubble(pool[Math.floor(Math.random() * pool.length)], 3.3);
+        const labelMap = {{ cushion: '坐在坐垫上休息', plant: '闻小花互动', lamp: pet.lampOn ? '点亮暖灯' : '关掉夜灯', cup: '喝热饮暖暖身' }};
+        if (statusEl) statusEl.textContent = `互动中 · ${{labelMap[name] || name}}`;
+        setTimeout(() => {{ if (el.classList.contains('is-active')) el.classList.remove('is-active'); }}, 2200);
+      }};
+      document.querySelectorAll('#edgeDecorLayer [data-decor]').forEach(el => {{
+        el.addEventListener('click', (e) => {{
+          e.stopPropagation();
+          if (!pet.enabled) return;
+          const name = el.getAttribute('data-decor');
+          const cx = getDecorCenterX(name);
+          if (cx === null) return;
+          pet.targetDecor = name; pet.interactDecor = null; pet.mode = 'walk'; pet.modeTimer = 10;
+          pet.facing = cx >= (pet.x + W * 0.5) ? 1 : -1;
+          const zh = {{ cushion:'坐垫', plant:'盆栽', lamp:'夜灯', cup:'热饮' }}[name] || name;
+          if (statusEl) statusEl.textContent = `正在走过去和${{zh}}互动…`;
+        }});
+              el.addEventListener('pointerenter', () => window.qbeeDesktop?.setMouseInside?.(true));
+        el.addEventListener('pointerleave', () => {{ if (!pet.dragging) window.qbeeDesktop?.setMouseInside?.(false); }});
+      }});
+
+      const setEnabled = (on) => {{
+        pet.enabled = !!on;
+        overlay.classList.toggle('active', pet.enabled);
+        const chk = document.getElementById('chkEdgePet');
+        if (chk) chk.checked = pet.enabled;
+        syncDecor();
+        if (pet.enabled) {{
+          pet.x = Math.min(maxX(), Math.max(24, window.innerWidth * 0.22));
+          pet.y = groundY(); pet.mode = 'walk'; pet.modeTimer = 5.0;
+          if (statusEl) statusEl.textContent = '已启用 · 骨骼小人正在边缘漫游（可拖拽贴边/点击互动）';
+          showBubble('出发巡逻啦♪ 点我或把我拖到左右边缘吧！', 3.4);
+        }} else {{
+          if (statusEl) statusEl.textContent = '关闭 · 开启后骨骼小人会在边缘自主走动/坐下/贴边';
+          bubble.classList.remove('show');
+        }}
+      }};
+
+      let lastT = performance.now();
+      function tickEdge(now) {{
+        const dt = Math.min(0.05, (now - lastT) / 1000);
+        lastT = now;
+        if (pet.enabled) {{
+          const t = now / 1000;
+          pet.blinkTimer -= dt;
+          if (pet.blinkTimer <= 0) {{ pet.blinkActive = !pet.blinkActive; pet.blinkTimer = pet.blinkActive ? 0.14 : (2.3 + Math.random() * 2.6); }}
+          if (pet.bubbleTimer > 0) {{ pet.bubbleTimer -= dt; if (pet.bubbleTimer <= 0) bubble.classList.remove('show'); }}
+          if (!pet.dragging) {{
+            Object.keys(pet.decorCooldown).forEach(k => {{ if (pet.decorCooldown[k] > 0) pet.decorCooldown[k] -= dt; }});
+            if (pet.laserCd > 0) pet.laserCd -= dt;
+            if (pet.laserOn && !pet.dragging) {{
+              const desiredX = Math.max(8, Math.min(maxX() - 8, pet.laserX - W * 0.5));
+              const diff = desiredX - pet.x;
+              pet.facing = diff >= 0 ? 1 : -1;
+              if (Math.abs(diff) <= 18) {{
+                pet.mode = 'wave'; pet.modeTimer = 0.72;
+                if (pet.laserCd <= 0) {{
+                  pet.laserCd = 1.15; pet.laserScore += 1;
+                  if (laserVal) laserVal.textContent = String(pet.laserScore);
+                  spawnLaserCatch(pet.laserX, groundY() + H * 0.65);
+                  showBubble(LASER_LINES[Math.floor(Math.random() * LASER_LINES.length)], 2.2);
+                  if (statusEl) statusEl.textContent = `抓到光点啦！当前连击：${{pet.laserScore}} 次`;
+                }}
+              }} else {{
+                pet.mode = 'walk'; pet.modeTimer = 9999;
+                const sprint = Math.min(220, Math.max(125, Math.abs(diff) * 2.2));
+                pet.phase += dt * 13.5; pet.x += pet.facing * sprint * dt;
+              }}
+              pet.y += (groundY() - pet.y) * Math.min(1, dt * 10);
+            }} else if (pet.mode === 'walk') {{
+              const decorVisible = decorLayer && decorLayer.classList.contains('active');
+              if (pet.targetDecor && decorVisible) {{
+                const tx = getDecorCenterX(pet.targetDecor);
+                if (tx !== null) {{
+                  const desiredX = Math.max(8, Math.min(maxX() - 8, tx - W * 0.5));
+                  const diff = desiredX - pet.x;
+                  pet.facing = diff >= 0 ? 1 : -1;
+                  if (Math.abs(diff) <= 10) {{ pet.x = desiredX; triggerDecorInteract(pet.targetDecor, true); }}
+                  else {{ pet.phase += dt * 10.2; pet.x += pet.facing * Math.max(pet.speed * 1.45, 86) * dt; }}
+                }} else {{ pet.targetDecor = null; }}
+              }} else {{
+                pet.phase += dt * 7.8; pet.x += pet.facing * pet.speed * dt;
+                if (decorVisible) {{
+                  const petCx = pet.x + W * 0.5;
+                  for (const dName of ['cushion', 'plant', 'lamp', 'cup']) {{
+                    if (pet.decorCooldown[dName] > 0) continue;
+                    const dx = getDecorCenterX(dName);
+                    if (dx !== null && Math.abs(dx - petCx) < 18 && Math.random() < 0.045) {{
+                      triggerDecorInteract(dName, false); break;
+                    }}
+                  }}
+                }}
+              }}
+              const hi = maxX() - 10;
+              if (pet.x <= 10) {{ pet.x = 10; pet.facing = 1; }}
+              if (pet.x >= hi) {{ pet.x = hi; pet.facing = -1; }}
+              pet.y += (groundY() - pet.y) * Math.min(1, dt * 8);
+            }} else if (pet.mode === 'edge_left') {{
+              pet.x += (-56 - pet.x) * Math.min(1, dt * 9); pet.facing = 1;
+            }} else if (pet.mode === 'edge_right') {{
+              pet.x += ((window.innerWidth - W + 56) - pet.x) * Math.min(1, dt * 9); pet.facing = -1;
+            }} else {{
+              pet.y += (groundY() - pet.y) * Math.min(1, dt * 8);
+            }}
+            pet.modeTimer -= dt;
+            if (pet.modeTimer <= 0 && pet.mode !== 'edge_left' && pet.mode !== 'edge_right') {{
+              const r = Math.random();
+              if (pet.mode === 'wave' || pet.mode === 'interact' || pet.mode === 'sleep') {{ pet.interactDecor = null; pet.mode = 'walk'; pet.modeTimer = 4.5 + Math.random() * 3.5; }}
+              else if (r < 0.58) {{ pet.mode = 'walk'; if (Math.random() < 0.35) pet.facing *= -1; pet.modeTimer = 4.0 + Math.random() * 4.0; }}
+              else if (r < 0.82) {{ pet.mode = 'idle'; pet.modeTimer = 2.0 + Math.random() * 2.2; }}
+              else if (r < 0.92) {{ pet.mode = 'sit'; pet.modeTimer = 3.2 + Math.random() * 2.6; }}
+              else {{ pet.mode = 'sleep'; pet.modeTimer = 4.2 + Math.random() * 3.0; }}
+            }}
+          }}
+          wrap.style.transform = `translate3d(${{pet.x.toFixed(1)}}px, ${{pet.y.toFixed(1)}}px, 0)`;
+          const lookDx = (pet.cursorX - (pet.x + W * 0.5)) * pet.facing;
+          const lookBias = Math.max(-5, Math.min(5, lookDx / 110));
+          let legLDeg = 0, legRDeg = 0, legLLift = 0, legRLift = 0, torsoDeg = 0, headDeg = 0, bobY = 0, squashY = 1, edgeTilt = 0, shadowAlpha = 0.42;
+          if (pet.mode === 'walk') {{
+            const s = Math.sin(pet.phase), lL = Math.max(0, s), lR = Math.max(0, -s);
+            legLDeg = -lL * 11; legRDeg = lR * 11; legLLift = -lL * 9; legRLift = -lR * 9;
+            torsoDeg = 3.5 + s * 2.4; headDeg = -s * 2.6 + lookBias * 0.6; bobY = -Math.abs(s) * 4.5; squashY = 1 + Math.abs(s) * 0.02;
+          }} else if (pet.mode === 'interact') {{
+            const d = pet.interactDecor;
+            if (d === 'cushion') {{ bobY = 10 + Math.sin(t * 2.2) * 1.2; squashY = 0.92 + Math.sin(t * 2.0) * 0.015; torsoDeg = Math.sin(t * 1.8) * 2.5; headDeg = Math.sin(t * 2.1) * 4.5; legLDeg = -10; legRDeg = 10; legLLift = -5; legRLift = -5; }}
+            else if (d === 'plant') {{ torsoDeg = 7 + Math.sin(t * 4.2) * 2.5; headDeg = 5 + Math.sin(t * 4.2) * 3.5; bobY = -Math.abs(Math.sin(t * 3.8)) * 3.2; }}
+            else if (d === 'lamp') {{ bobY = -Math.abs(Math.sin(t * 6.5)) * 11; torsoDeg = -Math.sin(t * 5.0) * 4; headDeg = -6 + Math.sin(t * 5.0) * 3; }}
+            else if (d === 'cup') {{ torsoDeg = 4 + Math.sin(t * 3.2) * 2.8; headDeg = Math.sin(t * 3.2) * 3.5; bobY = -Math.abs(Math.sin(t * 2.8)) * 3.5; }}
+          }} else if (pet.mode === 'sit') {{
+            legLDeg = -8; legRDeg = 8; legLLift = -4 - Math.sin(t * 2.6) * 3; legRLift = -4 + Math.sin(t * 2.6) * 3;
+            torsoDeg = -1.5; headDeg = Math.sin(t * 1.4) * 3 + lookBias * 0.5; bobY = 8; squashY = 0.94 + Math.sin(t * 1.8) * 0.01;
+          }} else if (pet.mode === 'wave') {{
+            const hop = Math.abs(Math.sin(t * 9.0));
+            legLDeg = -4; legRDeg = 4; torsoDeg = Math.sin(t * 6.5) * 4; headDeg = 5 * Math.sin(t * 6.5) + lookBias; bobY = -hop * 10; squashY = 1 + hop * 0.03;
+          }} else if (pet.mode === 'drag') {{
+            const kick = Math.sin(t * 11.5);
+            legLDeg = -12 - kick * 10; legRDeg = 12 - kick * 10; torsoDeg = pet.dragTilt; headDeg = -pet.dragTilt * 0.45 + Math.sin(t * 5.0) * 3; bobY = -8; squashY = 0.98; shadowAlpha = 0.16;
+          }} else if (pet.mode === 'edge_left' || pet.mode === 'edge_right') {{
+            const dir = pet.mode === 'edge_left' ? 1 : -1;
+            edgeTilt = dir * 18; torsoDeg = Math.sin(t * 1.6) * 1.8; headDeg = Math.sin(t * 1.3) * 4 + dir * 4; legLDeg = -6; legRDeg = 6; shadowAlpha = 0;
+          }} else {{
+            torsoDeg = Math.sin(t * 1.4) * 1.2; headDeg = Math.sin(t * 1.1) * 2.4 + lookBias; squashY = 1 + Math.sin(t * 2.2) * 0.012;
+          }}
+          const mouthOpen = chibiState.talking || state.ttsActive || pet.mode === 'wave';
+          let expr = 'A';
+          if (pet.blinkActive || pet.mode === 'sit') expr = mouthOpen ? 'D' : 'C';
+          else if (mouthOpen) expr = 'B';
+          const isPinkPet = !(typeof chibiState !== 'undefined' && chibiState.charId === 'silver');
+          const motionKey = isPinkPet ? (
+            (pet.mode === 'sit' || (pet.mode === 'interact' && pet.interactDecor === 'cushion')) ? 'sit' :
+            (pet.mode === 'sleep' || (!pet.lampOn && pet.mode === 'idle')) ? 'sleep' :
+            (pet.mode === 'wave' || (pet.mode === 'interact' && pet.interactDecor === 'lamp')) ? 'jump' : null
+          ) : null;
+          const mImg = motionKey ? pinkMotionImgs[motionKey] : null;
+          if (mImg && mImg.complete && mImg.naturalWidth > 0) {{
+            ctx.clearRect(0, 0, W, H);
+            ctx.save();
+            const footX = W * 0.5, footY = H - 6;
+            const hopLift = motionKey === 'jump' ? Math.abs(Math.sin(t * 7.2)) * 14 : 0;
+            const breath = motionKey === 'sleep' ? Math.sin(t * 1.9) * 0.018 : (motionKey === 'sit' ? Math.sin(t * 2.4) * 0.012 : 0);
+            const rad = 28 * (1 - hopLift / 48);
+            const grad = ctx.createRadialGradient(footX, footY, 2, footX, footY, rad);
+            grad.addColorStop(0, `rgba(0,0,0,${{Math.max(0.14, 0.38 - hopLift * 0.012)}})`);
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad; ctx.beginPath(); ctx.ellipse(footX, footY, rad, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+            ctx.translate(footX, footY - hopLift + (bobY || 0) * (motionKey === 'jump' ? 0.35 : 0.15));
+            ctx.scale(pet.facing * (1 - breath * 0.6), 1 + breath);
+            const dh = H * 0.96, dw = dh * (mImg.naturalWidth / mImg.naturalHeight);
+            ctx.drawImage(mImg, -dw * 0.5, -dh, dw, dh);
+            ctx.restore();
+          }} else if (pet.mode === 'walk' && ((typeof chibiState !== 'undefined' && chibiState.charId === 'silver') ? silverWalkSideImgs : pinkWalkSideImgs).length >= 2 && ((typeof chibiState !== 'undefined' && chibiState.charId === 'silver') ? silverWalkSideImgs : pinkWalkSideImgs)[0].complete && ((typeof chibiState !== 'undefined' && chibiState.charId === 'silver') ? silverWalkSideImgs : pinkWalkSideImgs)[1].complete) {{
+            const activeWalkImgs = (typeof chibiState !== 'undefined' && chibiState.charId === 'silver') ? silverWalkSideImgs : pinkWalkSideImgs;
+            const frameIdx = Math.sin(pet.phase) >= 0 ? 0 : 1;
+            const im = activeWalkImgs[frameIdx];
+            ctx.clearRect(0, 0, W, H);
+            const footX = W * 0.5, footY = H * 0.93;
+            const liftFactor = Math.max(0.55, 1 - Math.max(0, -bobY) / 40);
+            const rx = 30 * liftFactor, ry = 6 * liftFactor;
+            const grad = ctx.createRadialGradient(footX, footY, 2, footX, footY, rx);
+            grad.addColorStop(0, `rgba(0,0,0,${{0.42 * liftFactor}})`);
+            grad.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath(); ctx.ellipse(footX, footY, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+            const sc = Math.min((W * 0.90) / im.naturalWidth, (H * 0.92) / im.naturalHeight);
+            const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+            ctx.save();
+            ctx.translate(footX, footY + bobY);
+            ctx.rotate((Math.sin(pet.phase) * 1.6 + 1.5) * Math.PI / 180 * pet.facing);
+            ctx.scale(pet.facing * (1 / Math.max(0.92, squashY)), squashY);
+            ctx.drawImage(im, -dw * 0.5, -dh * 0.96, dw, dh);
+            ctx.restore();
+          }} else if (typeof chibiState !== 'undefined' && chibiState.charId === 'silver') {{
+            ctx.clearRect(0, 0, W, H);
+            const set = chibiState.imgs && chibiState.imgs.silver;
+            const im = set && (set[expr] || set.A);
+            if (im && im.complete && im.naturalWidth > 0) {{
+              const sc = Math.min((W * 0.84) / im.naturalWidth, (H * 0.90) / im.naturalHeight);
+              const dw = im.naturalWidth * sc, dh = im.naturalHeight * sc;
+              ctx.save();
+              ctx.translate(W * 0.5, H * 0.94 + bobY);
+              ctx.rotate((torsoDeg + edgeTilt) * Math.PI / 180);
+              ctx.scale(pet.facing * (1 / Math.max(0.9, squashY)), squashY);
+              ctx.drawImage(im, -dw * 0.5, -dh, dw, dh);
+              ctx.restore();
+            }}
+          }} else {{
+            drawBoneRiggedChibi(ctx, W, H, {{ expr, legLDeg, legRDeg, legLLift, legRLift, torsoDeg, headDeg, bobY, squashY, facing: pet.facing, shadowAlpha, edgeTilt }});
+          }}
+        }}
+        requestAnimationFrame(tickEdge);
+      }}
+      requestAnimationFrame(tickEdge);
+
+      window.addEventListener('pointermove', e => {{
+        pet.cursorX = e.clientX; pet.cursorY = e.clientY;
+        if (!pet.dragging) return;
+        const nx = e.clientX - pet.dragOffX, ny = e.clientY - pet.dragOffY;
+        if (Math.hypot(nx - pet.x, ny - pet.y) > 4) pet.dragMoved = true;
+        pet.dragTilt = Math.max(-18, Math.min(18, -(nx - pet.lastDragX) * 1.4));
+        pet.lastDragX = nx;
+        pet.x = Math.max(-60, Math.min(window.innerWidth - W + 60, nx));
+        pet.y = Math.max(0, Math.min(groundY(), ny));
+      }});
+      window.addEventListener('pointerup', () => {{
+        if (!pet.dragging) return;
+        pet.dragging = false; pet.dragTilt = 0;
+        if (!pet.dragMoved) {{
+          pet.mode = 'wave'; pet.modeTimer = 2.6;
+          const line = '哼哼~ 被你戳到啦，我正在桌面边缘巡逻哦♪';
+          showBubble(line, 3.2);
+          document.getElementById('ttsInput').value = line;
+          document.getElementById('btnTtsSpeak').click();
+          return;
+        }}
+        if (pet.x < 48) {{ pet.mode = 'edge_left'; pet.modeTimer = 9999; }}
+        else if (pet.x > maxX() - 48) {{ pet.mode = 'edge_right'; pet.modeTimer = 9999; }}
+        else {{ pet.mode = 'walk'; pet.modeTimer = 4.5; }}
+      }});
+      cvs.addEventListener('pointerdown', e => {{
+        pet.dragging = true; pet.dragMoved = false; pet.dragOffX = e.clientX - pet.x; pet.dragOffY = e.clientY - pet.y; pet.lastDragX = pet.x; pet.mode = 'drag';
+        window.qbeeDesktop?.setMouseInside?.(true);
+      }});
+      cvs.addEventListener('pointerenter', () => window.qbeeDesktop?.setMouseInside?.(true));
+      cvs.addEventListener('pointerleave', () => {{ if (!pet.dragging) window.qbeeDesktop?.setMouseInside?.(false); }});
+
+      const chk = document.getElementById('chkEdgePet');
+      if (chk) chk.addEventListener('change', () => setEnabled(chk.checked));
+      syncDecor();
+      setEnabled(true);
+      if (new URLSearchParams(window.location.search).get('petOnly') === '1') {{
+        document.documentElement.classList.add('pet-only-mode');
+        document.body.classList.add('pet-only-mode');
+      }}
+      return {{ setEnabled, say: (t) => showBubble(t, 3.5) }};
+    }})();
 
     }})();
 

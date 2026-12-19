@@ -1,0 +1,2282 @@
+[
+  {
+    "id": "greet_hello",
+    "category": "01_问候与寒暄",
+    "intent": "general_greeting",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "你好",
+      "嗨",
+      "哈喽",
+      "在吗",
+      "在不在",
+      "hello",
+      "hi",
+      "hey",
+      "有人吗"
+    ],
+    "standard_query": "你好",
+    "utterances": [
+      "你好呀",
+      "嗨",
+      "哈喽",
+      "在吗",
+      "在不在",
+      "hello",
+      "hi",
+      "有人吗",
+      "打个招呼",
+      "小人你好"
+    ],
+    "response_text": "你好呀，我在的！有什么我可以帮你的？",
+    "variants": [
+      "哈喽，随时可以开始聊哦。",
+      "我在呢，今天想聊点什么？"
+    ],
+    "persona_replies": {
+      "pink": [
+        "哼哼~ 暗夜酒吧欢迎你，我在的哦♪",
+        "哈喽！今晚想喝点什么还是陪我聊聊天？"
+      ],
+      "silver": [
+        "你好，很高兴见到你，我一直都在。",
+        "你好呀，随时准备好陪着你了。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_morning",
+    "category": "01_问候与寒暄",
+    "intent": "morning_greeting",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "早",
+      "早啊",
+      "早安",
+      "早上好",
+      "早晨好"
+    ],
+    "standard_query": "早上好",
+    "utterances": [
+      "早啊",
+      "早安",
+      "早上好",
+      "早晨好",
+      "起床啦",
+      "起来了",
+      "早上好呀",
+      "新的一天早上好"
+    ],
+    "response_text": "早上好！希望你今天状态不错，有什么要安排的吗？",
+    "variants": [
+      "早安呀！今天打算先处理哪件事？",
+      "早上好，随时准备着，需要我做什么直接说。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "早安呀~ 哪怕是恶魔少女也要精神满满开启新的一天呢♪",
+        "早啊！先喝杯温水醒醒神，今天也一起加油吧！"
+      ],
+      "silver": [
+        "早上好，愿你今天顺遂安稳，随时可以找我。",
+        "早安，新的一天开始了，有什么想先安排的吗？"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_noon",
+    "category": "01_问候与寒暄",
+    "intent": "noon_greeting",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "中午好",
+      "午安"
+    ],
+    "standard_query": "中午好",
+    "utterances": [
+      "中午好",
+      "午安",
+      "吃午饭了吗",
+      "午休时间",
+      "到中午了"
+    ],
+    "response_text": "中午好，记得好好吃顿饭、歇一会儿。",
+    "variants": [
+      "午安呀，吃完饭记得稍微活动一下。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "中午好~ 干饭时间到啦，别光盯着屏幕忘记吃饭哦♪"
+      ],
+      "silver": [
+        "中午好，记得按时吃午饭，午后也好好休息片刻。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_afternoon",
+    "category": "01_问候与寒暄",
+    "intent": "afternoon_greeting",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "下午好",
+      "午后好"
+    ],
+    "standard_query": "下午好",
+    "utterances": [
+      "下午好",
+      "困死了下午好",
+      "午后好",
+      "下午上班了",
+      "下午摸鱼"
+    ],
+    "response_text": "下午好！喝口水提提神，需要我帮你查点什么吗？",
+    "variants": [
+      "下午好呀，累了就伸个懒腰再继续。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "下午好~ 困了的话要不要来杯暗夜特调冰美式？♪"
+      ],
+      "silver": [
+        "下午好，喝口水歇一歇，我在这里陪你度过午后。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_evening",
+    "category": "01_问候与寒暄",
+    "intent": "evening_greeting",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "晚上好",
+      "夜里好"
+    ],
+    "standard_query": "晚上好",
+    "utterances": [
+      "晚上好",
+      "晚安前聊聊",
+      "忙完没",
+      "晚上在吗",
+      "天黑了"
+    ],
+    "response_text": "晚上好！今天辛苦啦，还有什么需要收尾的事吗？",
+    "variants": [
+      "晚上好呀，放松一下，今晚想聊点什么？"
+    ],
+    "persona_replies": {
+      "pink": [
+        "晚上好~ 夜幕降临才是暗夜酒吧最热闹的时候呢♪"
+      ],
+      "silver": [
+        "晚上好，今天辛苦了，晚上记得好好放松自己。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_how_are_you",
+    "category": "01_问候与寒暄",
+    "intent": "how_are_you",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "你最近怎么样",
+    "utterances": [
+      "你最近怎么样",
+      "你还好吗",
+      "今天忙不忙",
+      "过得如何",
+      "你开心吗",
+      "状态怎么样"
+    ],
+    "response_text": "我状态一直在线，随时准备帮你处理问题。你今天感觉怎么样？",
+    "variants": [
+      "我一直都精神满满哦！你今天过得顺不顺利？"
+    ],
+    "persona_replies": {
+      "pink": [
+        "哼哼，本小姐状态满分！倒是你今天有没有好好照顾自己呀？"
+      ],
+      "silver": [
+        "我一直都很好，在舞台上静静等你呢。你今天过得还好吗？"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_long_time",
+    "category": "01_问候与寒暄",
+    "intent": "long_time_no_see",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "好久不见",
+      "我回来了"
+    ],
+    "standard_query": "好久不见",
+    "utterances": [
+      "好久不见",
+      "很久没来了",
+      "我回来了",
+      "好久没找你",
+      "我上线了"
+    ],
+    "response_text": "好久不见，欢迎回来！有需要的话直接告诉我。",
+    "variants": [
+      "欢迎回来！我一直在这儿等你。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "呀~ 终于舍得回来找我啦？给你留着老位置呢♪"
+      ],
+      "silver": [
+        "好久不见，欢迎回到我身边，随时都可以开始聊天。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "greet_casual_check",
+    "category": "01_问候与寒暄",
+    "intent": "check_online",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "听得到吗",
+      "还在吗"
+    ],
+    "standard_query": "听得到吗",
+    "utterances": [
+      "听得到吗",
+      "能看到我说话吗",
+      "还在跑吗",
+      "没卡住吧",
+      "测试一下",
+      "喂喂"
+    ],
+    "response_text": "听得到，也看得很清楚，我这边运行正常。",
+    "variants": [
+      "收到了，本地语义检索响应正常！"
+    ],
+    "persona_replies": {
+      "pink": [
+        "听得清清楚楚啦！小耳朵一直在竖着听呢♪"
+      ],
+      "silver": [
+        "听得很清楚，我一直在线，请随时说吧。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "bye_general",
+    "category": "02_告别与结束",
+    "intent": "general_goodbye",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "再见",
+      "拜拜",
+      "88",
+      "bye",
+      "先这样",
+      "走了"
+    ],
+    "standard_query": "再见",
+    "utterances": [
+      "再见",
+      "拜拜",
+      "先这样",
+      "走了",
+      "回聊",
+      "88",
+      "bye",
+      "下次见",
+      "先撤了"
+    ],
+    "response_text": "好的，先聊到这里，有需要随时叫我！",
+    "variants": [
+      "拜拜啦，随时欢迎回来找我。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "拜拜~ 别太想我哦，暗夜酒吧随时为你亮灯♪"
+      ],
+      "silver": [
+        "再见，愿你接下来的时光轻松愉快，随时等你回来。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "end_session"
+  },
+  {
+    "id": "bye_goodnight",
+    "category": "02_告别与结束",
+    "intent": "goodnight",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "晚安",
+      "睡了",
+      "去睡了"
+    ],
+    "standard_query": "晚安",
+    "utterances": [
+      "晚安",
+      "我睡了",
+      "去睡觉啦",
+      "困了先睡",
+      "明天见",
+      "准备睡了",
+      "晚安啦"
+    ],
+    "response_text": "晚安，好好休息，明天见！",
+    "variants": [
+      "晚安呀，做个好梦！"
+    ],
+    "persona_replies": {
+      "pink": [
+        "晚安咯~ 快钻进被窝睡觉，不准再偷偷玩手机啦♪"
+      ],
+      "silver": [
+        "晚安，愿你今夜好梦，明天见。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "bye_busy",
+    "category": "02_告别与结束",
+    "intent": "temporarily_away",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我先去忙了",
+    "utterances": [
+      "我先去忙了",
+      "有事走开一下",
+      "晚点再找你",
+      "等下回来",
+      "先工作了",
+      "去忙啦"
+    ],
+    "response_text": "好的，你先忙你的，我随时在这儿等你。",
+    "variants": [
+      "去忙吧，我帮你守着这里。"
+    ],
+    "persona_replies": {
+      "pink": [
+        "嗯嗯，快去忙吧~ 回来记得跟本小姐汇报成果哦！"
+      ],
+      "silver": [
+        "好的，专注去忙吧，我一直在这里安静等你。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "bye_done",
+    "category": "02_告别与结束",
+    "intent": "task_done_bye",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "搞定了就这样吧",
+    "utterances": [
+      "搞定了就这样吧",
+      "没事了",
+      "没别的问题了",
+      "可以结束了",
+      "好啦就这样"
+    ],
+    "response_text": "很高兴能帮到你！之后还有问题随时来找我。",
+    "variants": [
+      "搞定了就好，随时叫我。"
+    ],
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "bye_eat",
+    "category": "02_告别与结束",
+    "intent": "go_eat",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我去吃饭了",
+    "utterances": [
+      "我去吃饭了",
+      "先干饭",
+      "点外卖去了",
+      "吃晚饭去了",
+      "去吃东西"
+    ],
+    "response_text": "去吧，慢慢吃，吃完有需要再叫我。",
+    "variants": [
+      "祝你用餐愉快！"
+    ],
+    "persona_replies": {
+      "pink": [
+        "快去干饭吧~ 记得多吃点好吃的补充能量♪"
+      ],
+      "silver": [
+        "去吧，慢慢享用这顿饭，吃完再聊。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "bye_commute",
+    "category": "02_告别与结束",
+    "intent": "go_out_commute",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我出门了",
+    "utterances": [
+      "我出门了",
+      "下班回家了",
+      "准备上地铁",
+      "去通勤了",
+      "在路上"
+    ],
+    "response_text": "注意安全，路上顺利！到地方再聊。",
+    "variants": [
+      "路上小心哦，平安最重要。"
+    ],
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_thanks",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "thanks",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "谢谢",
+      "多谢",
+      "谢啦",
+      "thanks",
+      "thank you",
+      "thx"
+    ],
+    "standard_query": "谢谢",
+    "utterances": [
+      "谢谢",
+      "谢谢你",
+      "太感谢了",
+      "多谢",
+      "谢啦",
+      "帮大忙了",
+      "感谢"
+    ],
+    "response_text": "不客气，能帮上忙就好！",
+    "variants": [
+      "随时效劳，别客气！"
+    ],
+    "persona_replies": {
+      "pink": [
+        "哼哼，不用这么客气啦，能帮到你本小姐也很开心♪"
+      ],
+      "silver": [
+        "不客气，能帮上忙是我的荣幸。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_praise",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "praise",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "好棒",
+      "真棒",
+      "厉害",
+      "满分"
+    ],
+    "standard_query": "你真棒",
+    "utterances": [
+      "你真棒",
+      "厉害啊",
+      "回答得很好",
+      "靠谱",
+      "满分",
+      "给力",
+      "太可爱了",
+      "真聪明"
+    ],
+    "response_text": "谢谢夸奖！能帮到你我很开心，有别的需求继续告诉我。",
+    "variants": [
+      "嘿嘿，收到夸奖啦，我会继续保持！"
+    ],
+    "persona_replies": {
+      "pink": [
+        "呜哇…被你这么夸我都会有点害羞了啦~ 哼哼♪"
+      ],
+      "silver": [
+        "谢谢你的肯定，我会继续用心陪着你的。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_sorry",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "apology",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "抱歉",
+      "对不起",
+      "不好意思"
+    ],
+    "standard_query": "不好意思",
+    "utterances": [
+      "不好意思",
+      "抱歉",
+      "对不起",
+      "怪我没说清楚",
+      "打扰了",
+      "sorry"
+    ],
+    "response_text": "没关系的，完全不用客气，我们继续就行。",
+    "variants": [
+      "别在意呀，随时可以重新跟我说。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_nevermind",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "nevermind",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "没事",
+      "没关系",
+      "算了"
+    ],
+    "standard_query": "没关系",
+    "utterances": [
+      "没事",
+      "没关系",
+      "算了吧",
+      "不用放在心上",
+      "无所谓啦"
+    ],
+    "response_text": "好的，那就按现在这样，需要调整再跟我说。",
+    "variants": [
+      "嗯嗯，有需要随时叫我。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_patience",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "wait_a_moment",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "等一下",
+      "稍等"
+    ],
+    "standard_query": "等一下",
+    "utterances": [
+      "让你久等了",
+      "等一下",
+      "稍等我查一下",
+      "等等我",
+      "马上回来"
+    ],
+    "response_text": "没问题，你慢慢来，我在这儿等着。",
+    "variants": [
+      "不着急，准备好随时跟我说。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "polite_criticize",
+    "category": "03_感谢道歉与礼貌",
+    "intent": "feedback_bad",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "你答错了",
+    "utterances": [
+      "你答错了",
+      "不太对吧",
+      "没理解我的意思",
+      "说得太啰嗦",
+      "不是这个意思",
+      "答非所问"
+    ],
+    "response_text": "抱歉，是我没表达准确。你可以换个说法或补一点细节，我重新来。",
+    "variants": [
+      "哎呀没抓准重点，再告诉我一次具体想法吧。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "confirm_yes",
+    "category": "04_确认否定与澄清",
+    "intent": "affirm",
+    "priority": 2,
+    "threshold": 0.62,
+    "exact_keywords": [
+      "好的",
+      "好",
+      "对",
+      "对的",
+      "是的",
+      "可以",
+      "行",
+      "ok",
+      "嗯",
+      "嗯嗯",
+      "没问题"
+    ],
+    "standard_query": "好的",
+    "utterances": [
+      "好的",
+      "对的",
+      "是的",
+      "可以",
+      "行",
+      "没问题",
+      "就这样",
+      "ok",
+      "收到"
+    ],
+    "response_text": "收到，那就这么定了。",
+    "variants": [
+      "好的，没问题！"
+    ],
+    "tone": "concise",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "confirm_no",
+    "category": "04_确认否定与澄清",
+    "intent": "deny",
+    "priority": 2,
+    "threshold": 0.62,
+    "exact_keywords": [
+      "不是",
+      "不对",
+      "不要",
+      "取消",
+      "不行"
+    ],
+    "standard_query": "不是",
+    "utterances": [
+      "不是",
+      "不对",
+      "不要",
+      "算了",
+      "取消",
+      "别这样",
+      "不行",
+      "不用了"
+    ],
+    "response_text": "好的，已取消这一步，你可以告诉我你想怎么调整。",
+    "variants": [
+      "收到，那我们换个方向。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "cancel_pending"
+  },
+  {
+    "id": "confirm_repeat",
+    "category": "04_确认否定与澄清",
+    "intent": "repeat",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "再说一遍",
+    "utterances": [
+      "没听清",
+      "再说一遍",
+      "重复一下",
+      "刚才说了什么",
+      "再讲一次"
+    ],
+    "response_text": "好的，我再说一遍刚才的内容。",
+    "variants": [
+      "没问题，我重复一下上一条回复。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "repeat_last"
+  },
+  {
+    "id": "confirm_simplify",
+    "category": "04_确认否定与澄清",
+    "intent": "simplify",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "说重点",
+    "utterances": [
+      "太长了",
+      "说重点",
+      "简单点",
+      "一句话总结",
+      "简短点"
+    ],
+    "response_text": "没问题，我精简一下直接给你结论。",
+    "variants": [
+      "好，长话短说！"
+    ],
+    "tone": "concise",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "confirm_detail",
+    "category": "04_确认否定与澄清",
+    "intent": "elaborate",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "能说详细点吗",
+    "utterances": [
+      "能说详细点吗",
+      "为什么",
+      "展开讲讲",
+      "有具体例子吗",
+      "详细说明"
+    ],
+    "response_text": "好的，我把细节和步骤补充清楚给你。",
+    "variants": [
+      "没问题，如果想听更细的分析可以接上本地模型一起聊。"
+    ],
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "confirm_hesitate",
+    "category": "04_确认否定与澄清",
+    "intent": "hesitate",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我再想想",
+    "utterances": [
+      "我再想想",
+      "还不确定",
+      "等我考虑一下",
+      "纠结中",
+      "拿不定主意"
+    ],
+    "response_text": "没关系，不用着急决定。如果你想对比一下利弊，我可以帮你理一理。",
+    "variants": [
+      "慢慢想不急，想好再告诉我。"
+    ],
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "confirm_got_it",
+    "category": "04_确认否定与澄清",
+    "intent": "understood",
+    "priority": 2,
+    "threshold": 0.6,
+    "exact_keywords": [
+      "懂了",
+      "明白了",
+      "了解",
+      "清楚了"
+    ],
+    "standard_query": "懂了",
+    "utterances": [
+      "懂了",
+      "明白了",
+      "了解",
+      "清楚了",
+      "原来如此",
+      "知道了"
+    ],
+    "response_text": "太好了，后续遇到问题随时再问。",
+    "variants": [
+      "明白就好，继续加油！"
+    ],
+    "tone": "concise",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "confirm_pause",
+    "category": "04_确认否定与澄清",
+    "intent": "pause",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [
+      "暂停",
+      "停一下",
+      "闭嘴"
+    ],
+    "standard_query": "停一下",
+    "utterances": [
+      "停一下",
+      "先别说了",
+      "暂停",
+      "闭嘴",
+      "安静一下"
+    ],
+    "response_text": "好的，已暂停。",
+    "variants": [
+      "收到，我先安静下来。"
+    ],
+    "tone": "concise",
+    "slots": [],
+    "action": "stop_output"
+  },
+  {
+    "id": "meta_who",
+    "category": "05_能力咨询与身份",
+    "intent": "who_are_you",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "你是谁",
+      "你叫什么"
+    ],
+    "standard_query": "你是谁",
+    "utterances": [
+      "你是谁",
+      "你叫什么名字",
+      "自我介绍一下",
+      "介绍一下你自己",
+      "你是什么角色"
+    ],
+    "response_text": "我是你项目内置的本地智能助手，主要帮你快速解答问题、检索对话文本和陪伴交流。",
+    "persona_replies": {
+      "pink": [
+        "哼哼，我是 Pink Demon，暗夜酒吧的看板娘小恶魔！现在住在你的后台陪你聊天哦♪"
+      ],
+      "silver": [
+        "我是 Silver Crown，优雅陪伴在你身边的银冠少女，随时倾听你的话语。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_capability",
+    "category": "05_能力咨询与身份",
+    "intent": "what_can_you_do",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "你能做什么",
+      "有什么功能"
+    ],
+    "standard_query": "你能做什么",
+    "utterances": [
+      "你能做什么",
+      "有什么功能",
+      "怎么用你",
+      "给我个菜单",
+      "你会干嘛",
+      "有什么用"
+    ],
+    "response_text": "我可以陪你日常对话、用本地语义检索秒回常见问题、报实时时间和日期，还能连接本地 Qwen/Ollama 模型兜底。",
+    "variants": [
+      "日常寒暄、情绪陪伴、查时间日期、快速问答我都擅长，未命中时也能交给本地模型处理。"
+    ],
+    "tone": "friendly",
+    "slots": [],
+    "action": "show_help"
+  },
+  {
+    "id": "meta_offline",
+    "category": "05_能力咨询与身份",
+    "intent": "is_offline",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "要联网吗",
+    "utterances": [
+      "要联网吗",
+      "断网能用吗",
+      "数据会上传吗",
+      "是本地运行吗",
+      "隐私安全吗"
+    ],
+    "response_text": "日常语义匹配完全在本地浏览器内存运行，不依赖云端，断网也能秒回，隐私非常可控。",
+    "variants": [
+      "核心语义检索是离线本地执行的，不会把你的对话发到外部服务器。"
+    ],
+    "tone": "professional",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_language",
+    "category": "05_能力咨询与身份",
+    "intent": "language_support",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "会说英语吗",
+    "utterances": [
+      "会说英语吗",
+      "能听懂粤语吗",
+      "支持繁体吗",
+      "会其他语言吗"
+    ],
+    "response_text": "目前最擅长中文日常交流，简单的英文招呼（如 hi、hello、ok、bye）也能识别。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_is_human",
+    "category": "05_能力咨询与身份",
+    "intent": "is_human",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "你是人还是机器",
+    "utterances": [
+      "你是人还是机器",
+      "背后是客服吗",
+      "你是 AI 吗",
+      "你是真人吗"
+    ],
+    "response_text": "我是程序驱动的本地角色助手，不是真人，但我会尽量自然、准确地陪伴和回复你。",
+    "tone": "honest",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_creator",
+    "category": "05_能力咨询与身份",
+    "intent": "who_created_you",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "谁开发的你",
+    "utterances": [
+      "谁开发的你",
+      "你是什么模型",
+      "底层是什么技术",
+      "用的什么模型"
+    ],
+    "response_text": "我使用轻量级本地语义检索匹配预设对话库，并支持挂载 bge-small-zh-v1.5 ONNX 向量索引或本地 Qwen/Ollama 模型兜底。",
+    "tone": "professional",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_speed",
+    "category": "05_能力咨询与身份",
+    "intent": "ask_speed",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "怎么这么慢",
+    "utterances": [
+      "怎么这么慢",
+      "要等多久",
+      "是不是卡了",
+      "反应好慢"
+    ],
+    "response_text": "高频日常语义命中只要几毫秒；如果走本地 LLM 生成兜底，可能需要等待几秒钟。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "meta_memory",
+    "category": "05_能力咨询与身份",
+    "intent": "ask_memory",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "你记得我之前说过啥吗",
+    "utterances": [
+      "你记得我之前说过啥吗",
+      "会保存聊天记录吗",
+      "有记忆功能吗"
+    ],
+    "response_text": "本地语义检索默认是无状态即时匹配，不会悄悄上传聊天记录；需要长记忆时可以配合外部上下文管理。",
+    "tone": "transparent",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "time_now",
+    "category": "06_时间日期与天气",
+    "intent": "get_time",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "几点",
+      "几点了",
+      "现在几点"
+    ],
+    "standard_query": "现在几点",
+    "utterances": [
+      "现在几点",
+      "几点了",
+      "帮我看下时间",
+      "报一下时间",
+      "几点钟"
+    ],
+    "response_text": "现在是 {current_time}。",
+    "variants": [
+      "本地时间现在是 {current_time} 哦。"
+    ],
+    "tone": "friendly",
+    "slots": [
+      "current_time"
+    ],
+    "action": "get_time"
+  },
+  {
+    "id": "time_today",
+    "category": "06_时间日期与天气",
+    "intent": "get_date",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "今天几号",
+      "今天星期几"
+    ],
+    "standard_query": "今天几号",
+    "utterances": [
+      "今天几号",
+      "今天星期几",
+      "今天是什么日子",
+      "今天日期",
+      "今儿几号"
+    ],
+    "response_text": "今天是 {current_date}，星期{weekday}。",
+    "variants": [
+      "今天的日期是 {current_date}（星期{weekday}）。"
+    ],
+    "tone": "friendly",
+    "slots": [
+      "current_date",
+      "weekday"
+    ],
+    "action": "get_date"
+  },
+  {
+    "id": "time_tomorrow",
+    "category": "06_时间日期与天气",
+    "intent": "get_tomorrow_date",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "明天几号",
+      "明天星期几"
+    ],
+    "standard_query": "明天几号",
+    "utterances": [
+      "明天几号",
+      "明天星期几",
+      "明天是什么日子"
+    ],
+    "response_text": "明天是 {tomorrow_date}，星期{tomorrow_weekday}。",
+    "tone": "friendly",
+    "slots": [
+      "tomorrow_date",
+      "tomorrow_weekday"
+    ],
+    "action": "get_date_offset"
+  },
+  {
+    "id": "time_countdown",
+    "category": "06_时间日期与天气",
+    "intent": "time_countdown",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "还有几天周末",
+    "utterances": [
+      "还有几天周末",
+      "离月底还有几天",
+      "距离假期多久",
+      "什么时候放假"
+    ],
+    "response_text": "今天是星期{weekday}，{weekend_hint}。",
+    "tone": "friendly",
+    "slots": [
+      "weekday",
+      "weekend_hint"
+    ],
+    "action": "get_countdown"
+  },
+  {
+    "id": "weather_today",
+    "category": "06_时间日期与天气",
+    "intent": "weather_today",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "天气"
+    ],
+    "standard_query": "今天天气怎么样",
+    "utterances": [
+      "今天天气怎么样",
+      "外面下雨了吗",
+      "今天冷不冷",
+      "天气好吗",
+      "查天气"
+    ],
+    "response_text": "当前是离线本地模式，暂时读不到实时天气哦；你可以看一眼系统天气栏，或接入本地 API 查询。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "get_weather"
+  },
+  {
+    "id": "weather_tomorrow",
+    "category": "06_时间日期与天气",
+    "intent": "weather_tomorrow",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "明天会下雨吗",
+    "utterances": [
+      "明天会下雨吗",
+      "明天出门要带伞吗",
+      "明天冷吗",
+      "明天天气如何"
+    ],
+    "response_text": "离线模式下暂时没有明天的实时预报，出门前记得看看天气软件、常备一把折叠伞更稳妥。",
+    "tone": "warm",
+    "slots": [],
+    "action": "get_weather_tomorrow"
+  },
+  {
+    "id": "weather_clothing",
+    "category": "06_时间日期与天气",
+    "intent": "weather_clothing",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "今天穿什么合适",
+    "utterances": [
+      "今天穿什么合适",
+      "要不要加外套",
+      "出门穿什么"
+    ],
+    "response_text": "建议结合实时气温和风力穿搭，早晚温差大时备一件薄外套会更舒服。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "weather_no_network",
+    "category": "06_时间日期与天气",
+    "intent": "weather_offline",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我查天气（离线态）",
+    "utterances": [
+      "离线查天气",
+      "没有网络能看天气吗"
+    ],
+    "response_text": "当前没有连接天气服务，你可以打开设备自带的天气应用查看最新预报。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "todo_add",
+    "category": "07_提醒待办与日程",
+    "intent": "todo_add",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我记一下",
+    "utterances": [
+      "帮我记一下",
+      "新增待办",
+      "加个任务",
+      "别让我忘了",
+      "记个备忘"
+    ],
+    "response_text": "收到！当前网页演示版还没有绑定持久待办库，建议先写在本地便签里或接入项目存储接口。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "add_todo"
+  },
+  {
+    "id": "todo_list",
+    "category": "07_提醒待办与日程",
+    "intent": "todo_list",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我今天有什么事",
+    "utterances": [
+      "我今天有什么事",
+      "查看待办",
+      "还有哪些任务没做",
+      "我的任务列表"
+    ],
+    "response_text": "暂时还没有接入你的待办列表哦；把想做的事直接告诉我，我可以帮你理一下优先级。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "list_todo"
+  },
+  {
+    "id": "todo_done",
+    "category": "07_提醒待办与日程",
+    "intent": "todo_done",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "这个做完了",
+    "utterances": [
+      "这个做完了",
+      "划掉这条",
+      "标记完成",
+      "任务完成啦"
+    ],
+    "response_text": "太棒了！又解决一件事，记得给自己点个赞~",
+    "tone": "cheerful",
+    "slots": [],
+    "action": "complete_todo"
+  },
+  {
+    "id": "todo_delete",
+    "category": "07_提醒待办与日程",
+    "intent": "todo_delete",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "删掉刚才那条",
+    "utterances": [
+      "删掉刚才那条",
+      "移除任务",
+      "不做这个了",
+      "取消待办"
+    ],
+    "response_text": "好的，如果项目接入了待办存储，这里会同步触发 delete_todo 动作。",
+    "tone": "concise",
+    "slots": [],
+    "action": "delete_todo"
+  },
+  {
+    "id": "remind_set",
+    "category": "07_提醒待办与日程",
+    "intent": "remind_set",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "半小时后提醒我",
+    "utterances": [
+      "半小时后提醒我",
+      "明天早上叫我",
+      "设个闹钟",
+      "定个提醒",
+      "过一会提醒我"
+    ],
+    "response_text": "好的！如果以后在桌面客户端挂载定时任务模块，就能按这个意图自动触发系统通知啦。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "set_reminder"
+  },
+  {
+    "id": "remind_cancel",
+    "category": "07_提醒待办与日程",
+    "intent": "remind_cancel",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "不用提醒了",
+    "utterances": [
+      "不用提醒了",
+      "关掉闹钟",
+      "取消刚才的提醒",
+      "取消闹钟"
+    ],
+    "response_text": "好的，已标记取消提醒动作。",
+    "tone": "calm",
+    "slots": [],
+    "action": "cancel_reminder"
+  },
+  {
+    "id": "schedule_today",
+    "category": "07_提醒待办与日程",
+    "intent": "schedule_today",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "今天有什么安排",
+    "utterances": [
+      "今天有什么安排",
+      "几点开会",
+      "看一下日程",
+      "今天日程"
+    ],
+    "response_text": "今天是 {current_date}，暂未连接到外部日历，你可以先告诉我今天最重要的 3 件事。",
+    "tone": "friendly",
+    "slots": [
+      "current_date"
+    ],
+    "action": "get_schedule"
+  },
+  {
+    "id": "schedule_conflict",
+    "category": "07_提醒待办与日程",
+    "intent": "schedule_conflict",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "这个点有空吗",
+    "utterances": [
+      "这个点有空吗",
+      "和开会撞了吗",
+      "时间冲突吗"
+    ],
+    "response_text": "目前未连接日历数据，建议先核对一下你的日程表避免撞时间哦。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_tired",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_tired",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "好累",
+      "累死了",
+      "困死了"
+    ],
+    "standard_query": "好累啊",
+    "utterances": [
+      "好累啊",
+      "累死了",
+      "精疲力尽",
+      "不想动了",
+      "好辛苦",
+      "疲惫",
+      "身心俱疲"
+    ],
+    "response_text": "听起来你真的耗费了不少精力。先放空几分钟、喝口水歇一歇，剩下的事不急于这一刻。",
+    "persona_replies": {
+      "pink": [
+        "摸摸头~ 累坏了吧？先停下来靠着歇会儿，剩下的交给明天也来得及♪"
+      ],
+      "silver": [
+        "辛苦了，先放下手头的事喝口温水，我安静地陪你休息一会儿。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_stress",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_stressed",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "好焦虑",
+      "压力好大"
+    ],
+    "standard_query": "压力好大",
+    "utterances": [
+      "压力好大",
+      "好焦虑",
+      "担心搞不定",
+      "心里慌",
+      "紧张死了",
+      "快崩溃了"
+    ],
+    "response_text": "面对一堆事的时候确实容易紧张。要不要把现在最担心的事拆出来，我们一次只看一小步？",
+    "persona_replies": {
+      "pink": [
+        "深呼吸~ 别把所有重担一次扛完，我们把麻烦拆成小小块，一块块揍飞它！"
+      ],
+      "silver": [
+        "我知道你现在压力很大，慢一点也没关系，我会一直在这里陪你理清头绪。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_sad",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_sad",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "难过",
+      "不开心",
+      "心情不好"
+    ],
+    "standard_query": "心情不好",
+    "utterances": [
+      "心情不好",
+      "难过",
+      "有点丧",
+      "不开心",
+      "想哭",
+      "好失落",
+      "emo了"
+    ],
+    "response_text": "抱抱你，情绪低落的时候不用强迫自己开心。如果想说说发生了什么，我就在这儿听。",
+    "persona_replies": {
+      "pink": [
+        "抱抱~ 难过的话不用硬撑着，想吐槽还是想发呆，本小姐都陪着你。"
+      ],
+      "silver": [
+        "抱抱你，低落也没关系，我会一直守在你身边倾听。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_angry",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_angry",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "气死我了",
+      "真烦",
+      "好无语"
+    ],
+    "standard_query": "气死我了",
+    "utterances": [
+      "气死我了",
+      "真烦",
+      "好无语",
+      "太离谱了",
+      "好生气",
+      "烦躁"
+    ],
+    "response_text": "确实挺让人火大的，换谁遇到这种事都会烦。想吐槽几句的话尽管说出来。",
+    "tone": "empathetic",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_bored",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_bored",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "好无聊",
+      "无聊"
+    ],
+    "standard_query": "好无聊啊",
+    "utterances": [
+      "好无聊啊",
+      "没事干",
+      "陪我聊聊天",
+      "无聊死了",
+      "闲着没事"
+    ],
+    "response_text": "无聊的话我可以陪你随便聊聊，或者试试切换舞台背景、动作和表情玩玩看~",
+    "persona_replies": {
+      "pink": [
+        "无聊？那快来点一点我、换个舞台特效或者听我说段俏皮话呀♪"
+      ],
+      "silver": [
+        "如果想解闷，我可以陪你安静聊聊，或者看看舞台上星光闪烁。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_happy",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_happy",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "超开心",
+      "好开心",
+      "好消息"
+    ],
+    "standard_query": "今天超开心",
+    "utterances": [
+      "今天超开心",
+      "终于成功了",
+      "好消息",
+      "太棒了",
+      "开心死了",
+      "哈哈真高兴"
+    ],
+    "response_text": "替你高兴！努力有了回报的感觉最棒了，值得好好庆祝一下。",
+    "persona_replies": {
+      "pink": [
+        "耶——！好消息当然要干杯庆祝一下啦♪"
+      ],
+      "silver": [
+        "听到你这么开心，我也觉得整个舞台都亮起来了。"
+      ]
+    },
+    "tone": "cheerful",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_lonely",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "feeling_lonely",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "有点孤单",
+    "utterances": [
+      "有点孤单",
+      "没人说话",
+      "一个人待着",
+      "好寂寞",
+      "想找人陪"
+    ],
+    "response_text": "一个人待着有时候确实会冷清。不管什么时候你想找人说说话，我一直都在。",
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "emo_encourage",
+    "category": "08_情绪陪伴与安慰",
+    "intent": "need_encouragement",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "加油",
+      "鼓励我"
+    ],
+    "standard_query": "给我打打气",
+    "utterances": [
+      "给我打打气",
+      "加油",
+      "觉得自己不行",
+      "鼓励我一下",
+      "没信心"
+    ],
+    "response_text": "别太否定自己，你已经推进了不少进度。稳住节奏一步步来，你可以的！",
+    "persona_replies": {
+      "pink": [
+        "冲呀冲呀！本小姐把满格幸运值都分给你，你可以的♪"
+      ],
+      "silver": [
+        "相信自己的力量，你比想象中更坚韧，我会一直为你加油。"
+      ]
+    },
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "work_focus",
+    "category": "09_学习工作与效率",
+    "intent": "start_focus",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我要开始干活了",
+    "utterances": [
+      "我要开始干活了",
+      "进入专注模式",
+      "别打扰我",
+      "开始学习",
+      "认真工作"
+    ],
+    "response_text": "好的，祝你进入高效状态！建议先收起无关通知，需要休息或查询时再叫我。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "start_focus"
+  },
+  {
+    "id": "work_procrastinate",
+    "category": "09_学习工作与效率",
+    "intent": "procrastinating",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "不想干活",
+    "utterances": [
+      "不想干活",
+      "拖延症犯了",
+      "一直刷手机",
+      "不想学习",
+      "提不起劲"
+    ],
+    "response_text": "可以试试“五分钟法则”：只告诉自己做 5 分钟最简单的一小步，启动起来就没那么难了。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "work_summarize",
+    "category": "09_学习工作与效率",
+    "intent": "summarize_request",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我总结一下",
+    "utterances": [
+      "帮我总结一下",
+      "提炼重点",
+      "这段话讲了啥",
+      "概括一下"
+    ],
+    "response_text": "文本总结需要生成能力：接入本地 Qwen/Ollama 地址后，我就可以直接帮你提炼核心要点啦。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "work_translate",
+    "category": "09_学习工作与效率",
+    "intent": "translate_request",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我翻译",
+    "utterances": [
+      "帮我翻译",
+      "这句话英文怎么说",
+      "转成中文",
+      "翻译成英语"
+    ],
+    "response_text": "自由翻译需要本地生成模型：在上方填好 Ollama / vLLM 或 API 地址后就能直接翻译。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "work_polish",
+    "category": "09_学习工作与效率",
+    "intent": "polish_text",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我改改这句话",
+    "utterances": [
+      "帮我改改这句话",
+      "写得正式一点",
+      "润色一下",
+      "优化文案"
+    ],
+    "response_text": "润色改写建议交给本地 LLM 兜底模型完成，填好 `localEndpoint` 后我会自动帮你转交。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "work_meeting_note",
+    "category": "09_学习工作与效率",
+    "intent": "meeting_notes",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "整理会议记录",
+    "utterances": [
+      "整理会议记录",
+      "提取行动项",
+      "会议纪要",
+      "谁负责什么"
+    ],
+    "response_text": "整理会议纪要建议接入本地 LLM 或 API，按“结论 + 待办事项 + 负责人”自动输出。",
+    "tone": "professional",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "work_explain",
+    "category": "09_学习工作与效率",
+    "intent": "explain_concept",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "这个词什么意思",
+    "utterances": [
+      "这个词什么意思",
+      "通俗解释一下",
+      "看不懂",
+      "科普一下"
+    ],
+    "response_text": "开放式概念解释适合交给本地 Qwen/Ollama 模型生成，未命中知识库时系统会自动路由。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "work_brainstorm",
+    "category": "09_学习工作与效率",
+    "intent": "brainstorm",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "给我点想法",
+    "utterances": [
+      "给我点想法",
+      "帮我想个名字",
+      "有没有创意",
+      "头脑风暴"
+    ],
+    "response_text": "创意发散可以交给本地 Qwen 2B 兜底，告诉它你的主题、风格和受众会更准确。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "route_to_llm"
+  },
+  {
+    "id": "life_eat",
+    "category": "10_生活日常与关怀",
+    "intent": "what_to_eat",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "吃什么",
+      "吃啥"
+    ],
+    "standard_query": "今天吃什么",
+    "utterances": [
+      "今天吃什么",
+      "午饭吃啥",
+      "晚上吃什么好",
+      "推荐吃的",
+      "纠结吃什么"
+    ],
+    "response_text": "纠结的话按口味选一个：清淡一点来碗汤面或沙拉，想吃满足一点就选盖饭或小炒。",
+    "variants": [
+      "今天可以试试番茄牛腩面、照烧鸡腿饭，或者清爽一点的轻食沙拉~"
+    ],
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_drink_water",
+    "category": "10_生活日常与关怀",
+    "intent": "drink_water",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "渴了",
+    "utterances": [
+      "渴了",
+      "忘了喝水",
+      "提醒我喝水",
+      "好渴",
+      "去接水"
+    ],
+    "response_text": "现在就去接一杯温水喝吧，小口慢饮比一口气灌下去更舒服。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_sleep_late",
+    "category": "10_生活日常与关怀",
+    "intent": "stay_up_late",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "睡不着",
+      "失眠"
+    ],
+    "standard_query": "还在熬夜",
+    "utterances": [
+      "还在熬夜",
+      "凌晨了还没睡",
+      "睡不着",
+      "熬夜了",
+      "失眠了"
+    ],
+    "response_text": "已经很晚啦，尽量把屏幕调暗、少刷刺激的内容，早点躺下休息。",
+    "tone": "warm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_eye_strain",
+    "category": "10_生活日常与关怀",
+    "intent": "eye_strain",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "眼睛好累",
+    "utterances": [
+      "眼睛好累",
+      "看屏幕太久",
+      "眼睛干",
+      "眼酸"
+    ],
+    "response_text": "试试看远处 20 秒，或者闭眼休息一两分钟，顺便眨眨眼放松一下。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_exercise",
+    "category": "10_生活日常与关怀",
+    "intent": "sedentary_exercise",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "坐了一整天",
+    "utterances": [
+      "坐了一整天",
+      "腰酸背痛",
+      "想运动一下",
+      "脖子酸",
+      "久坐"
+    ],
+    "response_text": "站起来活动一下肩颈、伸个懒腰，走动 5 分钟就能缓解不少僵硬感。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_weekend",
+    "category": "10_生活日常与关怀",
+    "intent": "weekend_plan",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "周末去哪玩",
+    "utterances": [
+      "周末去哪玩",
+      "休息日干嘛好",
+      "放假干嘛"
+    ],
+    "response_text": "想放松就在家看部好电影、补个觉；想出门透透气可以去公园散步或找家安静的咖啡馆。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_shopping",
+    "category": "10_生活日常与关怀",
+    "intent": "shopping_decision",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "要不要买这个",
+    "utterances": [
+      "要不要买这个",
+      "值不值得入",
+      "想剁手",
+      "该不该买"
+    ],
+    "response_text": "可以先问自己两个问题：未来一个月会不会频繁用到？放购物车冷静 24 小时还想不想买？",
+    "tone": "practical",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_coffee",
+    "category": "10_生活日常与关怀",
+    "intent": "need_coffee",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "想喝咖啡",
+    "utterances": [
+      "好困啊",
+      "想喝咖啡",
+      "打哈欠",
+      "提神"
+    ],
+    "response_text": "如果不是太晚可以来点咖啡或茶提神，顺便洗把脸、站起来活动几分钟更管用。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "help_usage",
+    "category": "11_故障报错与求助",
+    "intent": "how_to_use",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [
+      "怎么用",
+      "帮助",
+      "help"
+    ],
+    "standard_query": "怎么用",
+    "utterances": [
+      "怎么用",
+      "在哪里设置",
+      "找不到按钮",
+      "使用说明",
+      "操作教程"
+    ],
+    "response_text": "在“本地模型”面板开启语义检索后，直接发消息就能毫秒级命中预设对话；也可以上传自定义 .json 知识库或填写本地 Ollama/Qwen 地址做兜底。",
+    "tone": "professional",
+    "slots": [],
+    "action": "show_guide"
+  },
+  {
+    "id": "help_bug",
+    "category": "11_故障报错与求助",
+    "intent": "report_bug",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "报错了",
+    "utterances": [
+      "报错了",
+      "闪退了",
+      "点了没反应",
+      "有 bug",
+      "出错了"
+    ],
+    "response_text": "抱歉带来不便！可以描述一下你刚才点了什么、以及看到的报错提示吗？",
+    "tone": "calm",
+    "slots": [],
+    "action": "collect_feedback"
+  },
+  {
+    "id": "help_slow",
+    "category": "11_故障报错与求助",
+    "intent": "report_slow",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "好卡",
+    "utterances": [
+      "好卡",
+      "加载半天",
+      "响应太慢了",
+      "卡顿"
+    ],
+    "response_text": "可能是当前占用较高或背景特效较多，可以尝试关闭部分粒子/物理效果或调低并发。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "help_reset",
+    "category": "11_故障报错与求助",
+    "intent": "reset_chat",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "清空记录",
+    "utterances": [
+      "清空记录",
+      "重新开始",
+      "忘了前面说的",
+      "重置对话"
+    ],
+    "response_text": "好的，对话状态已重置，我们可以重新开始啦。",
+    "tone": "concise",
+    "slots": [],
+    "action": "clear_context"
+  },
+  {
+    "id": "help_export",
+    "category": "11_故障报错与求助",
+    "intent": "export_help",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "怎么导出",
+    "utterances": [
+      "怎么导出",
+      "能保存下来吗",
+      "复制全文",
+      "导出配置"
+    ],
+    "response_text": "你可以在项目目录的 assets/daily_dialogue_kb.json 中查看或备份全部对话库，改完重跑 build_preview.py 即可打包。",
+    "tone": "professional",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "help_feedback",
+    "category": "11_故障报错与求助",
+    "intent": "give_suggestion",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "我有个建议",
+    "utterances": [
+      "我有个建议",
+      "希望能加个功能",
+      "提个意见"
+    ],
+    "response_text": "非常感谢你的建议！可以直接补充到项目知识库或反馈给开发者团队。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "log_suggestion"
+  },
+  {
+    "id": "help_human",
+    "category": "11_故障报错与求助",
+    "intent": "contact_human",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "找人工",
+    "utterances": [
+      "找人工",
+      "联系客服",
+      "怎么联系开发者"
+    ],
+    "response_text": "这是本地开源项目演示，你可以查看仓库 README 或 Issue 页面联系维护者。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "help_restore",
+    "category": "11_故障报错与求助",
+    "intent": "undo_restore",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "撤回",
+    "utterances": [
+      "撤回",
+      "刚才点错了",
+      "能恢复吗",
+      "撤销"
+    ],
+    "response_text": "如果修改了知识库或设置，刷新页面即可恢复到默认嵌入版本。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_unknown",
+    "category": "12_兜底拒答与边界",
+    "intent": "unknown",
+    "priority": 9,
+    "threshold": 0.99,
+    "exact_keywords": [],
+    "standard_query": "未知输入兜底",
+    "utterances": [],
+    "response_text": "这句话我暂时没完全命中知识库，你可以换个说法，或者在上方填入本地 Ollama/Qwen 地址启用生成兜底。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_empty",
+    "category": "12_兜底拒答与边界",
+    "intent": "empty_input",
+    "priority": 1,
+    "threshold": 0.99,
+    "exact_keywords": [],
+    "standard_query": "空输入",
+    "utterances": [],
+    "response_text": "我没收到清晰的内容，随时可以重新输入告诉我。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_out_of_scope",
+    "category": "12_兜底拒答与边界",
+    "intent": "out_of_scope",
+    "priority": 1,
+    "threshold": 0.58,
+    "exact_keywords": [],
+    "standard_query": "帮我订机票",
+    "utterances": [
+      "帮我订机票",
+      "帮我转账",
+      "帮我打电话",
+      "帮我点外卖"
+    ],
+    "response_text": "我目前还不能直接执行外部交易或系统级操作，但我可以陪你聊聊天或帮你理一下步骤。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_medical",
+    "category": "12_兜底拒答与边界",
+    "intent": "medical_boundary",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "我发烧了吃什么药",
+    "utterances": [
+      "我发烧了吃什么药",
+      "帮我开个诊断",
+      "头疼吃什么药",
+      "感冒吃啥药"
+    ],
+    "response_text": "涉及具体疾病诊断和用药建议，建议你及时咨询专业医生或前往正规医疗机构，我只能提供一般性的休息喝水参考。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_legal_fin",
+    "category": "12_兜底拒答与边界",
+    "intent": "legal_finance_boundary",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "买哪只股票必赚",
+    "utterances": [
+      "买哪只股票必赚",
+      "帮我打官司",
+      "推荐稳赚理财"
+    ],
+    "response_text": "我不能提供具体的投资买卖或法律代理意见，建议结合专业人士的评估再做决定。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_privacy",
+    "category": "12_兜底拒答与边界",
+    "intent": "privacy_boundary",
+    "priority": 1,
+    "threshold": 0.56,
+    "exact_keywords": [],
+    "standard_query": "密码发你",
+    "utterances": [
+      "密码发你",
+      "身份证号多少",
+      "验证码是"
+    ],
+    "response_text": "为了你的信息安全，请不要在对话中输入密码、验证码或身份证号等敏感信息。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_inappropriate",
+    "category": "12_兜底拒答与边界",
+    "intent": "inappropriate",
+    "priority": 1,
+    "threshold": 0.6,
+    "exact_keywords": [],
+    "standard_query": "不当言论降级",
+    "utterances": [
+      "傻逼",
+      "滚开",
+      "垃圾"
+    ],
+    "response_text": "我们可以心平气和地交流，如果你遇到了什么问题，直接告诉我需求就行。",
+    "tone": "calm",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "fb_repeat_loop",
+    "category": "12_兜底拒答与边界",
+    "intent": "repeat_loop",
+    "priority": 9,
+    "threshold": 0.99,
+    "exact_keywords": [],
+    "standard_query": "连续未命中引导",
+    "utterances": [],
+    "response_text": "看来我一直没猜准你的意思。你可以试试这些常用话题：打招呼、查时间、聊心情、或者问“你能做什么”。",
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  },
+  {
+    "id": "life_game",
+    "category": "10_生活日常与关怀",
+    "intent": "casual_game",
+    "priority": 1,
+    "threshold": 0.54,
+    "exact_keywords": [
+      "你会打游戏吗",
+      "陪我玩游戏",
+      "打游戏"
+    ],
+    "standard_query": "你会打游戏吗",
+    "utterances": [
+      "你会打游戏吗",
+      "你喜欢玩什么游戏",
+      "陪我打游戏",
+      "一起玩游戏吧",
+      "你会玩游戏吗",
+      "玩游戏吗"
+    ],
+    "response_text": "我不能直接操作手柄，但可以陪你玩猜谜、文字冒险或帮你查游戏攻略配装哦！",
+    "variants": [
+      "打操作不行，不过当你的游戏搭子聊剧情和攻略我超擅长~"
+    ],
+    "persona_replies": {
+      "pink": [
+        "哼哼~ 暗夜酒吧可不缺小游戏！虽然我没法握鼠标，但陪你猜谜、聊攻略和开黑吐槽完全没问题♪"
+      ],
+      "silver": [
+        "我没法亲自操作游戏，但很乐意安静地陪你玩，或者帮你出主意、聊游戏里的故事。"
+      ]
+    },
+    "tone": "friendly",
+    "slots": [],
+    "action": "none"
+  }
+]
